@@ -283,7 +283,371 @@
       <div id="vocabGrid" class="grid-3"></div>
     </section>
 
-    <section id="quiz" class="no-print">
+    <section id="quiz" class="no-print"> 
+      script>
+    const PHRASE_MAP = {
+      "good morning": "सुप्रभातम्।", "सुप्रभात": "सुप्रभातम्।",
+      "hello": "नमस्कारः।", "namaste": "नमस्कारः।", "नमस्ते": "नमस्कारः।",
+      "thank you": "धन्यवादः।", "धन्यवाद": "धन्यवादः।",
+      "i read a book": "अहं पुस्तकं पठामि।", "मैं पुस्तक पढ़ता हूँ": "अहं पुस्तकं पठामि।",
+      "what is your name": "तव नाम किम्?", "तुम्हारा नाम क्या है": "तव नाम किम्?"
+    };
+    const WORD_MAP = {
+      "water": "जलम्", "पानी": "जलम्", "book": "पुस्तकम्", "पुस्तक": "पुस्तकम्",
+      "computer": "सङ्गणकः", "कंप्यूटर": "सङ्गणकः", "phone": "दूरभाषयन्त्रम्", "mango": "आम्रम्", "आम": "आम्रम्",
+      "lotus": "कमलम्", "कमल": "कमलम्", "cow": "धेनुः", "गाय": "धेनुः", "teacher": "आचार्यः", "गुरु": "गुरुः",
+      "student": "छात्रः", "i": "अहम्", "मैं": "अहम्", "you": "त्वम्", "तुम": "त्वम्", "read": "पठति", "पढ़ना": "पठति"
+    };
+
+    function translateToSanskrit() {
+      const raw = (document.getElementById("srcText").value || "").trim();
+      if (!raw) {
+        document.getElementById("sktOutput").textContent = "नमस्कारः।";
+        document.getElementById("sktNotes").textContent = "कोई शब्द या वाक्य दर्ज करें।";
+        return;
+      }
+      const low = raw.toLowerCase();
+      if (PHRASE_MAP[low]) {
+        document.getElementById("sktOutput").textContent = PHRASE_MAP[low];
+        document.getElementById("sktNotes").textContent = "वाक्य-कोश से सटीक मिलान।";
+        return;
+      }
+      const tokens = low.replace(/[.,!?।]/g, "").split(/\s+/);
+      const translated = tokens.map(t => WORD_MAP[t] || t);
+      document.getElementById("sktOutput").textContent = translated.join(" ") + "।";
+      document.getElementById("sktNotes").textContent = "शब्द-दर-शब्द ऑफ़लाइन रूपांतरण (व्याकरणिक विभक्ति के लिए नीचे कारक/शब्द रूप देखें)।";
+    }
+
+    const GRAMMAR = {
+      shabdarup: [
+        {
+          id: "rama", label: "राम (अकारान्त पुं.)",
+          desc: "पुंल्लिङ्ग अकारान्त संज्ञा का पूर्ण रूप।",
+          rows: [
+            ["प्रथमा", "रामः", "रामौ", "रामाः"],
+            ["द्वितीया", "रामम्", "रामौ", "रामान्"],
+            ["तृतीया", "रामेण", "रामाभ्याम्", "रामैः"],
+            ["चतुर्थी", "रामाय", "रामाभ्याम्", "रामेभ्यः"],
+            ["पञ्चमी", "रामात्", "रामाभ्याम्", "रामेभ्यः"],
+            ["षष्ठी", "रामस्य", "रामयोः", "रामाणाम्"],
+            ["सप्तमी", "रामे", "रामयोः", "रामेषु"],
+            ["सम्बोधन", "हे राम!", "हे रामौ!", "हे रामाः!"]
+          ]
+        },
+        {
+          id: "lata", label: "लता (आकारान्त स्त्री.)",
+          desc: "स्त्रीलिङ्ग आकारान्त संज्ञा का पूर्ण रूप।",
+          rows: [
+            ["प्रथमा", "लता", "लते", "लताः"],
+            ["द्वितीया", "लताम्", "लते", "लताः"],
+            ["तृतीया", "लतया", "लताभ्याम्", "लताभिः"],
+            ["चतुर्थी", "लतायै", "लताभ्याम्", "लताभ्यः"],
+            ["पञ्चमी", "लतायाः", "लताभ्याम्", "लताभ्यः"],
+            ["षष्ठी", "लतायाः", "लतयोः", "लतानाम्"],
+            ["सप्तमी", "लतायाम्", "लतयोः", "लतासु"],
+            ["सम्बोधन", "हे लते!", "हे लते!", "हे लताः!"]
+          ]
+        },
+        {
+          id: "phala", label: "फल (अकारान्त नपुं.)",
+          desc: "नपुंसकलिङ्ग अकारान्त संज्ञा।",
+          rows: [
+            ["प्रथमा", "फलम्", "फले", "फलानि"],
+            ["द्वितीया", "फलम्", "फले", "फलानि"],
+            ["तृतीया", "फलेन", "फलाभ्याम्", "फलैः"],
+            ["चतुर्थी", "फलाय", "फलाभ्याम्", "फलेभ्यः"],
+            ["पञ्चमी", "फलात्", "फलाभ्याम्", "फलेभ्यः"],
+            ["षष्ठी", "फलस्य", "फलयोः", "फलानाम्"],
+            ["सप्तमी", "फले", "फलयोः", "फलेषु"],
+            ["सम्बोधन", "हे फल!", "हे फले!", "हे फलानि!"]
+          ]
+        },
+        {
+          id: "hari", label: "हरि (इकारान्त पुं.)",
+          desc: "पुंल्लिङ्ग इकारान्त संज्ञा का रूप।",
+          rows: [
+            ["प्रथमा", "हरिः", "हरी", "हरयः"],
+            ["द्वितीया", "हरिम्", "हरी", "हरीन्"],
+            ["तृतीया", "हरिणा", "हरिभ्याम्", "हरिभिः"],
+            ["चतुर्थी", "हरये", "हरिभ्याम्", "हरिभ्यः"],
+            ["पञ्चमी", "हरेः", "हरिभ्याम्", "हरिभ्यः"],
+            ["षष्ठी", "हरेः", "हर्योः", "हरीणाम्"],
+            ["सप्तमी", "हरौ", "हर्योः", "हरिषु"],
+            ["सम्बोधन", "हे हरे!", "हे हरी!", "हे हरयः!"]
+          ]
+        },
+        {
+          id: "asmad", label: "अस्मद् (मैं — सर्वनाम)",
+          desc: "उत्तम पुरुष सर्वनाम (सम्बोधन नहीं होता)।",
+          rows: [
+            ["प्रथमा", "अहम्", "आवाम्", "वयम्"],
+            ["द्वितीया", "माम् / मा", "आवाम् / नौ", "अस्मान् / नः"],
+            ["तृतीया", "मया", "आवाभ्याम्", "अस्माभिः"],
+            ["चतुर्थी", "मह्यम् / मे", "आवाभ्याम् / नौ", "अस्मभ्यम् / नः"],
+            ["पञ्चमी", "मत्", "आवाभ्याम्", "अस्मत्"],
+            ["षष्ठी", "मम / मे", "आवयोः / नौ", "अस्माकम् / नः"],
+            ["सप्तमी", "मयि", "आवयोः", "अस्मासु"]
+          ]
+        },
+        {
+          id: "yushmad", label: "युष्मद् (तुम — सर्वनाम)",
+          desc: "मध्यम पुरुष सर्वनाम (सम्बोधन नहीं होता)।",
+          rows: [
+            ["प्रथमा", "त्वम्", "युवाम्", "यूयम्"],
+            ["द्वितीया", "त्वाम् / त्वा", "युवाम् / वाम्", "युष्मान् / वः"],
+            ["तृतीया", "त्वया", "युवाभ्याम्", "युष्माभिः"],
+            ["चतुर्थी", "तुभ्यम् / ते", "युवाभ्याम् / वाम्", "युष्मभ्यम् / वः"],
+            ["पञ्चमी", "त्वत्", "युवाभ्याम्", "युष्मत्"],
+            ["षष्ठी", "तव / ते", "युवयोः / वाम्", "युष्माकम् / वः"],
+            ["सप्तमी", "त्वयि", "युवयोः", "युष्मासु"]
+          ]
+        },
+        {
+          id: "tat_pum", label: "तत् — पुंल्लिङ्गम् (वह)",
+          desc: "तदर्थक पुंल्लिङ्ग सर्वनाम।",
+          rows: [
+            ["प्रथमा", "सः", "तौ", "ते"],
+            ["द्वितीया", "तम्", "तौ", "तान्"],
+            ["तृतीया", "तेन", "ताभ्याम्", "तैः"],
+            ["चतुर्थी", "तस्मै", "ताभ्याम्", "तेभ्यः"],
+            ["पञ्चमी", "तस्मात्", "ताभ्याम्", "तेभ्यः"],
+            ["षष्ठी", "तस्य", "तयोः", "तेषाम्"],
+            ["सप्तमी", "तस्मिन्", "तयोः", "तेषु"]
+          ]
+        },
+        {
+          id: "tat_stri", label: "तत् — स्त्रीलिङ्गम् (वह)",
+          desc: "तदर्थक स्त्रीलिङ्ग सर्वनाम।",
+          rows: [
+            ["प्रथमा", "सा", "ते", "ताः"],
+            ["द्वितीया", "ताम्", "ते", "ताः"],
+            ["तृतीया", "तया", "ताभ्याम्", "ताभिः"],
+            ["चतुर्थी", "तस्यै", "ताभ्याम्", "ताभ्यः"],
+            ["पञ्चमी", "तस्याः", "ताभ्याम्", "ताभ्यः"],
+            ["षष्ठी", "तस्याः", "तयोः", "तासाम्"],
+            ["सप्तमी", "तस्याम्", "तयोः", "तासु"]
+          ]
+        },
+        {
+          id: "tat_napum", label: "तत् — नपुंसकलिङ्गम् (वह)",
+          desc: "तदर्थक नपुंसकलिङ्ग सर्वनाम।",
+          rows: [
+            ["प्रथमा", "तत्", "ते", "तानि"],
+            ["द्वितीया", "तत्", "ते", "तानि"],
+            ["तृतीया", "तेन", "ताभ्याम्", "तैः"],
+            ["चतुर्थी", "तस्मै", "ताभ्याम्", "तेभ्यः"],
+            ["पञ्चमी", "तस्मात्", "ताभ्याम्", "तेभ्यः"],
+            ["षष्ठी", "तस्य", "तयोः", "तेषाम्"],
+            ["सप्तमी", "तस्मिन्", "तयोः", "तेषु"]
+          ]
+        }
+      ],
+      linga: [
+        { id: "l1", label: "1. पुंल्लिङ्गम्", desc: "पुरुष या पुं-वर्ग बोधक शब्द।", rows: [["उदाहरण", "रामः", "सूर्यः", "सङ्गणकः"]] },
+        { id: "l2", label: "2. स्त्रीलिङ्गम्", desc: "स्त्री-वर्ग बोधक शब्द।", rows: [["उदाहरण", "सीता", "नदी", "मल्लिका"]] },
+        { id: "l3", label: "3. नपुंसकलिङ्गम्", desc: "अप्राणी/वस्तु बोधक शब्द।", rows: [["उदाहरण", "आम्रम्", "गृहम्", "नेत्रम्"]] },
+        { id: "l4", label: "4. उभयलिङ्ग-प्रयोगः", desc: "सन्दर्भानुसार प्रयुक्त पद।", rows: [["उदाहरण", "कविः (पुं.)", "मित्रम् (नपुं.)", "प्रजा (स्त्री.)"]] },
+        { id: "l5", label: "5. विशेषण-लिङ्गम्", desc: "विशेष्य के लिङ्गानुसार बदलने वाले शब्द।", rows: [["उदाहरण", "सुन्दरः", "सुन्दरी", "सुन्दरम्"]] },
+        { id: "l6", label: "6. अव्यय / अलिङ्गम्", desc: "जिनका रूप नहीं बदलता।", rows: [["उदाहरण", "अत्र", "अद्य", "सह"]] }
+      ],
+      karaka: [
+        {
+          id: "k_all", label: "सभी 6 कारक व विभक्तियाँ",
+          desc: "संस्कृत में मुख्यतः 6 कारक माने जाते हैं।",
+          rows: [
+            ["कर्ता", "प्रथमा", "ने / शून्य", "रामः गच्छति।"],
+            ["कर्म", "द्वितीया", "को", "सः ग्रन्थं पठति।"],
+            ["करण", "तृतीया", "से / के द्वारा", "सा कलमेन लिखति।"],
+            ["सम्प्रदान", "चतुर्थी", "के लिए", "गुरुः शिष्याय फलं ददाति।"],
+            ["अपादान", "पञ्चमी", "से (अलग होना)", "वृक्षात् पर्णं पतति।"],
+            ["अधिकरण", "सप्तमी", "में / पर", "जले मीनाः सन्ति।"]
+          ]
+        }
+      ],
+      sandhi: [
+        {
+          id: "s_swara", label: "स्वर सन्धि",
+          desc: "स्वर के बाद स्वर आने पर होने वाला विकार।",
+          rows: [
+            ["दीर्घ", "विद्या + आलयः", "विद्यालयः", "अ/आ + अ/आ = आ"],
+            ["गुण", "सुर + ईशः", "सुरेशः", "अ/आ + इ/ई = ए"],
+            ["वृद्धि", "एक + एकम्", "एकैकम्", "अ/आ + ए/ऐ = ऐ"],
+            ["यण्", "प्रति + एकम्", "प्रत्येकम्", "इ/ई + असमान स्वर = य्"],
+            ["अयादि", "ने + अनम्", "नयनम्", "ए + अ = अय्"]
+          ]
+        },
+        {
+          id: "s_vyanjana", label: "व्यञ्जन सन्धि",
+          desc: "व्यञ्जन के बाद स्वर या व्यञ्जन आने से होने वाला परिवर्तन।",
+          rows: [
+            ["जश्त्व", "वाक् + ईशः", "वागीशः", "क् का ग्"],
+            ["अनुस्वार", "त्वम् + करोमि", "त्वं करोमि", "म् का अनुस्वार"],
+            ["श्चुत्व", "सत् + चित्", "सच्चित्", "त् का च्"]
+          ]
+        },
+        {
+          id: "s_visarga", label: "विसर्ग सन्धि (विस्तृत)",
+          desc: "विसर्ग (ः) के बाद स्वर या व्यञ्जन आने पर होने वाले मुख्य रूप।",
+          rows: [
+            ["उत्त्व", "मनः + रथः", "मनोरथः", "अः + घोष व्यञ्जन = ओ"],
+            ["उत्त्व", "तपः + वनम्", "तपोवनम्", "अः + व = ओ"],
+            ["सत्त्व", "नमः + ते", "नमस्ते", "ः + त्/थ् = स्"],
+            ["सत्त्व", "निः + छलः", "निश्छलः", "ः + च्/छ् = श्"],
+            ["सत्त्व", "दुः + तरम्", "दुस्तरम्", "ः + त् = स्"],
+            ["रेफ़ (रुत्व)", "पुनः + अपि", "पुनरपि", "अः + स्वर = अर्"],
+            ["रेफ़ (रुत्व)", "प्रातः + एव", "प्रातरैव", "अः + ए = अरै"],
+            ["विसर्ग लोप", "सः + गच्छति", "स गच्छति", "सः/एषः के आगे व्यञ्जन पर विसर्ग लोप"]
+          ]
+        }
+      ]
+    };
+
+    let currentMain = "shabdarup";
+    let currentSub = { shabdarup: "rama", linga: "l1", karaka: "k_all", sandhi: "s_swara" };
+
+    function switchGrammarTab(mainKey, btn) {
+      currentMain = mainKey;
+      document.querySelectorAll("#grammarMainTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGrammar();
+    }
+
+    function renderGrammar() {
+      const subs = GRAMMAR[currentMain];
+      const subWrap = document.getElementById("grammarSubTabs");
+      subWrap.innerHTML = "";
+      subs.forEach(item => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab-btn" + (currentSub[currentMain] === item.id ? " active" : "");
+        b.textContent = item.label;
+        b.onclick = () => { currentSub[currentMain] = item.id; renderGrammar(); };
+        subWrap.appendChild(b);
+      });
+      const activeItem = subs.find(x => x.id === currentSub[currentMain]) || subs[0];
+      const headers = currentMain === "shabdarup"
+        ? ["विभक्ति", "एकवचनम्", "द्विवचनम्", "बहुवचनम्"]
+        : currentMain === "karaka"
+          ? ["कारक", "विभक्ति", "चिह्न", "उदाहरण"]
+          : currentMain === "sandhi"
+            ? ["प्रकार", "विच्छेद", "सन्धि रूप", "नियम"]
+            : ["वर्ग", "उदाहरण 1", "उदाहरण 2", "उदाहरण 3"];
+      document.getElementById("grammarPanel").innerHTML = `
+        <h3 style="margin:0 0 6px; color:var(--maroon-dark);">${activeItem.label}</h3>
+        <p class="muted" style="margin:0 0 10px;">${activeItem.desc}</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+            <tbody>${activeItem.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    const DAYS = [
+      { day: 1, title: "वर्णमाला व देवनागरी", points: ["स्वर-व्यंजन व उच्चारण स्थान।", "कीबोर्ड सेटअप।"] },
+      { day: 2, title: "षड् लिङ्ग व संज्ञा", points: ["पुं, स्त्री, नपुं व विशेषण लिङ्ग।", "दैनिक अभिवादन।"] },
+      { day: 3, title: "शब्द रूप व सर्वनाम", points: ["राम, लता, फल, हरि, अस्मद्, युष्मद्, तत्।", "वाक्य में प्रयोग।"] },
+      { day: 4, title: "कारक व विभक्ति", points: ["प्रथमा से सप्तमी।", "प्रश्न निर्माण।"] },
+      { day: 5, title: "संख्या, समय व शब्दकोश", points: ["1–100 संख्याएँ।", "रसोई, फल, पुष्प, यंत्र।"] },
+      { day: 6, title: "सन्धि व विच्छेद", points: ["स्वर, व्यञ्जन, विसर्ग।", "सुभाषित।"] },
+      { day: 7, title: "अनुवाद अभ्यास व प्रमाण पत्र", points: ["अनुवादक से अभ्यास।", "प्रमाण पत्र प्रिंट।"] }
+    ];
+    const NUMBERS = [
+      ["1","एकम्"],["2","द्वे"],["3","त्रीणि"],["4","चत्वारि"],["5","पञ्च"],
+      ["6","षट्"],["7","सप्त"],["8","अष्ट"],["9","नव"],["10","दश"],
+      ["11","एकादश"],["12","द्वादश"],["13","त्रयोदश"],["14","चतुर्दश"],["15","पञ्चदश"],
+      ["16","षोडश"],["17","सप्तदश"],["18","अष्टादश"],["19","नवदश"],["20","विंशतिः"],
+      ["30","त्रिंशत्"],["40","चत्वारिंशत्"],["50","पञ्चाशत्"],["60","षष्टिः"],
+      ["70","सप्ततिः"],["80","अशीतिः"],["90","नवतिः"],["100","शतम्"]
+    ];
+    const VOCAB = [
+      { cat: "kitchen", catLabel: "रसोई", skt: "स्थाली", hi: "पतीला/तवा" },
+      { cat: "kitchen", catLabel: "रसोई", skt: "दर्वी", hi: "कलछी" },
+      { cat: "kitchen", catLabel: "रसोई", skt: "पेषणी", hi: "सिल-बट्टा" },
+      { cat: "kitchen", catLabel: "रसोई", skt: "चषकः", hi: "गिलास" },
+      { cat: "fruits", catLabel: "फल", skt: "आम्रम्", hi: "आम" },
+      { cat: "fruits", catLabel: "फल", skt: "कदलीफलम्", hi: "केला" },
+      { cat: "fruits", catLabel: "फल", skt: "दाडिमम्", hi: "अनार" },
+      { cat: "fruits", catLabel: "फल", skt: "नारिकेलम्", hi: "नारियल" },
+      { cat: "flowers", catLabel: "पुष्प", skt: "कमलम्", hi: "कमल" },
+      { cat: "flowers", catLabel: "पुष्प", skt: "पाटलम्", hi: "गुलाब" },
+      { cat: "flowers", catLabel: "पुष्प", skt: "जपाकुसुमम्", hi: "गुड़हल" },
+      { cat: "gadgets", catLabel: "यंत्र", skt: "सङ्गणकः", hi: "कंप्यूटर" },
+      { cat: "gadgets", catLabel: "यंत्र", skt: "दूरभाषयन्त्रम्", hi: "स्मार्टफोन" },
+      { cat: "gadgets", catLabel: "यंत्र", skt: "शीतकयन्त्रम्", hi: "फ्रिज" },
+      { cat: "animals", catLabel: "पशु-पक्षी", skt: "धेनुः", hi: "गाय" },
+      { cat: "animals", catLabel: "पशु-पक्षी", skt: "मयूरः", hi: "मोर" },
+      { cat: "colors", catLabel: "रंग", skt: "रक्तः", hi: "लाल" },
+      { cat: "colors", catLabel: "रंग", skt: "हरितः", hi: "हरा" },
+      { cat: "body", catLabel: "अंग", skt: "नेत्रम्", hi: "आँख" },
+      { cat: "body", catLabel: "अंग", skt: "हस्तः", hi: "हाथ" }
+    ];
+    const QUIZ = [
+      { q: "1. 'रामः' किस विभक्ति का रूप है?", opts: ["प्रथमा एकवचन", "षष्ठी बहुवचन", "सप्तमी एकवचन"], ans: 0 },
+      { q: "2. 'विद्यालयः' का विच्छेद क्या है?", opts: ["विद्या + आलयः", "विद्य + आलयः", "विद्या + लयः"], ans: 0 },
+      { q: "3. 'वृक्षात् पर्णं पतति' में कौन-सा कारक है?", opts: ["अपादान", "करण", "अधिकरण"], ans: 0 },
+      { q: "4. 'अहम्' किस सर्वनाम का रूप है?", opts: ["अस्मद्", "युष्मद्", "तत्"], ans: 0 }
+    ];
+
+    const STORAGE_KEY = "saral_sanskrit_pure_v1";
+    let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let activeDay = 1;
+    let activeCat = "all";
+    let quizAnswers = {};
+
+    function saveDays() { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); renderSyllabus(); renderCert(); }
+    function renderSyllabus() {
+      const tabs = document.getElementById("dayTabs"); tabs.innerHTML = "";
+      DAYS.forEach(d => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "tab-btn" + (d.day === activeDay ? " active" : "");
+        b.textContent = `दिन ${d.day}${completed.includes(d.day) ? " ✓" : ""}`;
+        b.onclick = () => { activeDay = d.day; renderSyllabus(); };
+        tabs.appendChild(b);
+      });
+      const cur = DAYS.find(d => d.day === activeDay);
+      document.getElementById("dayCard").innerHTML = `<h3>दिन ${cur.day}: ${cur.title}</h3><ul>${cur.points.map(p => `<li>${p}</li>`).join("")}</ul>`;
+      const pct = Math.round((completed.length / 7) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `पूर्णता: ${completed.length} / 7 दिन (${pct}%)`;
+      document.getElementById("toggleDayBtn").textContent = completed.includes(activeDay) ? "पूर्ण चिह्न हटाएँ" : "इस दिन को पूर्ण चिह्नित करें";
+    }
+    function toggleCurrentDay() { completed = completed.includes(activeDay) ? completed.filter(x => x !== activeDay) : [...completed, activeDay]; saveDays(); }
+    function completeAllDays() { completed = [1,2,3,4,5,6,7]; saveDays(); }
+    function renderNumbers() { document.getElementById("numGrid").innerHTML = NUMBERS.map(([n,s]) => `<div class="num-chip"><strong>${n}</strong><span>${s}</span></div>`).join(""); }
+    function renderVocab() {
+      const cats = [["all","सभी"],["kitchen","रसोई"],["fruits","फल"],["flowers","पुष्प"],["gadgets","यंत्र"],["animals","पशु-पक्षी"],["colors","रंग"],["body","अंग"]];
+      const ct = document.getElementById("catTabs"); ct.innerHTML = "";
+      cats.forEach(([k,l]) => { const b = document.createElement("button"); b.type="button"; b.className="tab-btn"+(activeCat===k?" active":""); b.textContent=l; b.onclick=()=>{activeCat=k;renderVocab();}; ct.appendChild(b); });
+      const q = (document.getElementById("vocabSearch").value || "").trim().toLowerCase();
+      const list = VOCAB.filter(v => (activeCat==="all" || v.cat===activeCat) && (!q || (v.skt+v.hi).toLowerCase().includes(q)));
+      document.getElementById("vocabGrid").innerHTML = list.map(v => `<div class="vocab-item"><div class="vocab-cat">${v.catLabel}</div><div class="vocab-skt">${v.skt}</div><div>हिंदी: ${v.hi}</div></div>`).join("");
+    }
+    function renderQuiz() {
+      document.getElementById("quizContainer").innerHTML = QUIZ.map((item,qi) => `<div class="quiz-q"><strong>${item.q}</strong><div class="quiz-opts">${item.opts.map((o,oi)=>`<button type="button" class="opt-btn ${quizAnswers[qi]===oi?"selected":""}" onclick="quizAnswers[${qi}]=${oi};renderQuiz();">${o}</button>`).join("")}</div></div>`).join("");
+    }
+    function gradeQuiz() {
+      let s = 0; QUIZ.forEach((item,qi)=>{ if(quizAnswers[qi]===item.ans) s++; });
+      const r = document.getElementById("quizResult"); r.style.display="block"; r.innerHTML = `<strong>स्कोर: ${s} / ${QUIZ.length}</strong>`;
+    }
+    function resetQuiz() { quizAnswers = {}; document.getElementById("quizResult").style.display="none"; renderQuiz(); }
+    function renderCert() {
+      const raw = document.getElementById("learnerName").value.trim();
+      document.getElementById("certName").textContent = raw || "प्रिय शिक्षार्थी";
+      document.getElementById("certDate").textContent = new Date().toLocaleDateString("hi-IN");
+      document.getElementById("certStatus").textContent = completed.length===7 ? "ने सभी 7 दिन सफलतापूर्वक पूर्ण किए।" : `ने ${completed.length}/7 दिन पूर्ण किए (प्रीव्यू मोड)।`;
+    }
+    function printCertificate() { document.body.classList.remove("print-receipt-mode"); window.print(); }
+    function pickAmount(v, el) { document.getElementById("customAmt").value=v; document.querySelectorAll(".amt-btn").forEach(b=>b.classList.remove("active")); el.classList.add("active"); }
+    function confirmDonation() {
+      const amt = Number(document.getElementById("customAmt").value || 0);
+      const name = (document.getElementById("donorName").value || "संस्कृत प्रेमी").trim();
+      if (amt <= 0) return;
+      document.getElementById("receiptContent").innerHTML = `<strong>सहयोग पावती</strong> • दाता: <strong>${name}</strong> • राशि: <strong>₹${amt}</strong> • UPI: <strong>8005100568@ybl</strong> • A/C: <strong>38629920592</strong> • अनुमोदन: <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong>`;
+      document.getElementById("receiptBox").style.display = "block";
+    }
+    function
       <h2>सेल्फ़-टेस्ट क्विज़</h2>
       <div id="quizContainer"></div>
       <div class="actions">
@@ -364,4 +728,363 @@
     संस्थापक व संचालक: <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong>
   </footer>
 
-  <nav cla
+  <nav cla 
+    script>
+    const PHRASE_MAP = {
+      "good morning": "सुप्रभातम्।", "सुप्रभात": "सुप्रभातम्।",
+      "hello": "नमस्कारः।", "namaste": "नमस्कारः।", "नमस्ते": "नमस्कारः।",
+      "thank you": "धन्यवादः।", "धन्यवाद": "धन्यवादः।",
+      "i read a book": "अहं पुस्तकं पठामि।", "मैं पुस्तक पढ़ता हूँ": "अहं पुस्तकं पठामि।",
+      "what is your name": "तव नाम किम्?", "तुम्हारा नाम क्या है": "तव नाम किम्?"
+    };
+    const WORD_MAP = {
+      "water": "जलम्", "पानी": "जलम्", "book": "पुस्तकम्", "पुस्तक": "पुस्तकम्",
+      "computer": "सङ्गणकः", "कंप्यूटर": "सङ्गणकः", "phone": "दूरभाषयन्त्रम्", "mango": "आम्रम्", "आम": "आम्रम्",
+      "lotus": "कमलम्", "कमल": "कमलम्", "cow": "धेनुः", "गाय": "धेनुः", "teacher": "आचार्यः", "गुरु": "गुरुः",
+      "student": "छात्रः", "i": "अहम्", "मैं": "अहम्", "you": "त्वम्", "तुम": "त्वम्", "read": "पठति", "पढ़ना": "पठति"
+    };
+
+    function translateToSanskrit() {
+      const raw = (document.getElementById("srcText").value || "").trim();
+      if (!raw) {
+        document.getElementById("sktOutput").textContent = "नमस्कारः।";
+        document.getElementById("sktNotes").textContent = "कोई शब्द या वाक्य दर्ज करें।";
+        return;
+      }
+      const low = raw.toLowerCase();
+      if (PHRASE_MAP[low]) {
+        document.getElementById("sktOutput").textContent = PHRASE_MAP[low];
+        document.getElementById("sktNotes").textContent = "वाक्य-कोश से सटीक मिलान।";
+        return;
+      }
+      const tokens = low.replace(/[.,!?।]/g, "").split(/\s+/);
+      const translated = tokens.map(t => WORD_MAP[t] || t);
+      document.getElementById("sktOutput").textContent = translated.join(" ") + "।";
+      document.getElementById("sktNotes").textContent = "शब्द-दर-शब्द ऑफ़लाइन रूपांतरण (व्याकरणिक विभक्ति के लिए नीचे कारक/शब्द रूप देखें)।";
+    }
+
+    const GRAMMAR = {
+      shabdarup: [
+        {
+          id: "rama", label: "राम (अकारान्त पुं.)",
+          desc: "पुंल्लिङ्ग अकारान्त संज्ञा का पूर्ण रूप।",
+          rows: [
+            ["प्रथमा", "रामः", "रामौ", "रामाः"],
+            ["द्वितीया", "रामम्", "रामौ", "रामान्"],
+            ["तृतीया", "रामेण", "रामाभ्याम्", "रामैः"],
+            ["चतुर्थी", "रामाय", "रामाभ्याम्", "रामेभ्यः"],
+            ["पञ्चमी", "रामात्", "रामाभ्याम्", "रामेभ्यः"],
+            ["षष्ठी", "रामस्य", "रामयोः", "रामाणाम्"],
+            ["सप्तमी", "रामे", "रामयोः", "रामेषु"],
+            ["सम्बोधन", "हे राम!", "हे रामौ!", "हे रामाः!"]
+          ]
+        },
+        {
+          id: "lata", label: "लता (आकारान्त स्त्री.)",
+          desc: "स्त्रीलिङ्ग आकारान्त संज्ञा का पूर्ण रूप।",
+          rows: [
+            ["प्रथमा", "लता", "लते", "लताः"],
+            ["द्वितीया", "लताम्", "लते", "लताः"],
+            ["तृतीया", "लतया", "लताभ्याम्", "लताभिः"],
+            ["चतुर्थी", "लतायै", "लताभ्याम्", "लताभ्यः"],
+            ["पञ्चमी", "लतायाः", "लताभ्याम्", "लताभ्यः"],
+            ["षष्ठी", "लतायाः", "लतयोः", "लतानाम्"],
+            ["सप्तमी", "लतायाम्", "लतयोः", "लतासु"],
+            ["सम्बोधन", "हे लते!", "हे लते!", "हे लताः!"]
+          ]
+        },
+        {
+          id: "phala", label: "फल (अकारान्त नपुं.)",
+          desc: "नपुंसकलिङ्ग अकारान्त संज्ञा।",
+          rows: [
+            ["प्रथमा", "फलम्", "फले", "फलानि"],
+            ["द्वितीया", "फलम्", "फले", "फलानि"],
+            ["तृतीया", "फलेन", "फलाभ्याम्", "फलैः"],
+            ["चतुर्थी", "फलाय", "फलाभ्याम्", "फलेभ्यः"],
+            ["पञ्चमी", "फलात्", "फलाभ्याम्", "फलेभ्यः"],
+            ["षष्ठी", "फलस्य", "फलयोः", "फलानाम्"],
+            ["सप्तमी", "फले", "फलयोः", "फलेषु"],
+            ["सम्बोधन", "हे फल!", "हे फले!", "हे फलानि!"]
+          ]
+        },
+        {
+          id: "hari", label: "हरि (इकारान्त पुं.)",
+          desc: "पुंल्लिङ्ग इकारान्त संज्ञा का रूप।",
+          rows: [
+            ["प्रथमा", "हरिः", "हरी", "हरयः"],
+            ["द्वितीया", "हरिम्", "हरी", "हरीन्"],
+            ["तृतीया", "हरिणा", "हरिभ्याम्", "हरिभिः"],
+            ["चतुर्थी", "हरये", "हरिभ्याम्", "हरिभ्यः"],
+            ["पञ्चमी", "हरेः", "हरिभ्याम्", "हरिभ्यः"],
+            ["षष्ठी", "हरेः", "हर्योः", "हरीणाम्"],
+            ["सप्तमी", "हरौ", "हर्योः", "हरिषु"],
+            ["सम्बोधन", "हे हरे!", "हे हरी!", "हे हरयः!"]
+          ]
+        },
+        {
+          id: "asmad", label: "अस्मद् (मैं — सर्वनाम)",
+          desc: "उत्तम पुरुष सर्वनाम (सम्बोधन नहीं होता)।",
+          rows: [
+            ["प्रथमा", "अहम्", "आवाम्", "वयम्"],
+            ["द्वितीया", "माम् / मा", "आवाम् / नौ", "अस्मान् / नः"],
+            ["तृतीया", "मया", "आवाभ्याम्", "अस्माभिः"],
+            ["चतुर्थी", "मह्यम् / मे", "आवाभ्याम् / नौ", "अस्मभ्यम् / नः"],
+            ["पञ्चमी", "मत्", "आवाभ्याम्", "अस्मत्"],
+            ["षष्ठी", "मम / मे", "आवयोः / नौ", "अस्माकम् / नः"],
+            ["सप्तमी", "मयि", "आवयोः", "अस्मासु"]
+          ]
+        },
+        {
+          id: "yushmad", label: "युष्मद् (तुम — सर्वनाम)",
+          desc: "मध्यम पुरुष सर्वनाम (सम्बोधन नहीं होता)।",
+          rows: [
+            ["प्रथमा", "त्वम्", "युवाम्", "यूयम्"],
+            ["द्वितीया", "त्वाम् / त्वा", "युवाम् / वाम्", "युष्मान् / वः"],
+            ["तृतीया", "त्वया", "युवाभ्याम्", "युष्माभिः"],
+            ["चतुर्थी", "तुभ्यम् / ते", "युवाभ्याम् / वाम्", "युष्मभ्यम् / वः"],
+            ["पञ्चमी", "त्वत्", "युवाभ्याम्", "युष्मत्"],
+            ["षष्ठी", "तव / ते", "युवयोः / वाम्", "युष्माकम् / वः"],
+            ["सप्तमी", "त्वयि", "युवयोः", "युष्मासु"]
+          ]
+        },
+        {
+          id: "tat_pum", label: "तत् — पुंल्लिङ्गम् (वह)",
+          desc: "तदर्थक पुंल्लिङ्ग सर्वनाम।",
+          rows: [
+            ["प्रथमा", "सः", "तौ", "ते"],
+            ["द्वितीया", "तम्", "तौ", "तान्"],
+            ["तृतीया", "तेन", "ताभ्याम्", "तैः"],
+            ["चतुर्थी", "तस्मै", "ताभ्याम्", "तेभ्यः"],
+            ["पञ्चमी", "तस्मात्", "ताभ्याम्", "तेभ्यः"],
+            ["षष्ठी", "तस्य", "तयोः", "तेषाम्"],
+            ["सप्तमी", "तस्मिन्", "तयोः", "तेषु"]
+          ]
+        },
+        {
+          id: "tat_stri", label: "तत् — स्त्रीलिङ्गम् (वह)",
+          desc: "तदर्थक स्त्रीलिङ्ग सर्वनाम।",
+          rows: [
+            ["प्रथमा", "सा", "ते", "ताः"],
+            ["द्वितीया", "ताम्", "ते", "ताः"],
+            ["तृतीया", "तया", "ताभ्याम्", "ताभिः"],
+            ["चतुर्थी", "तस्यै", "ताभ्याम्", "ताभ्यः"],
+            ["पञ्चमी", "तस्याः", "ताभ्याम्", "ताभ्यः"],
+            ["षष्ठी", "तस्याः", "तयोः", "तासाम्"],
+            ["सप्तमी", "तस्याम्", "तयोः", "तासु"]
+          ]
+        },
+        {
+          id: "tat_napum", label: "तत् — नपुंसकलिङ्गम् (वह)",
+          desc: "तदर्थक नपुंसकलिङ्ग सर्वनाम।",
+          rows: [
+            ["प्रथमा", "तत्", "ते", "तानि"],
+            ["द्वितीया", "तत्", "ते", "तानि"],
+            ["तृतीया", "तेन", "ताभ्याम्", "तैः"],
+            ["चतुर्थी", "तस्मै", "ताभ्याम्", "तेभ्यः"],
+            ["पञ्चमी", "तस्मात्", "ताभ्याम्", "तेभ्यः"],
+            ["षष्ठी", "तस्य", "तयोः", "तेषाम्"],
+            ["सप्तमी", "तस्मिन्", "तयोः", "तेषु"]
+          ]
+        }
+      ],
+      linga: [
+        { id: "l1", label: "1. पुंल्लिङ्गम्", desc: "पुरुष या पुं-वर्ग बोधक शब्द।", rows: [["उदाहरण", "रामः", "सूर्यः", "सङ्गणकः"]] },
+        { id: "l2", label: "2. स्त्रीलिङ्गम्", desc: "स्त्री-वर्ग बोधक शब्द।", rows: [["उदाहरण", "सीता", "नदी", "मल्लिका"]] },
+        { id: "l3", label: "3. नपुंसकलिङ्गम्", desc: "अप्राणी/वस्तु बोधक शब्द।", rows: [["उदाहरण", "आम्रम्", "गृहम्", "नेत्रम्"]] },
+        { id: "l4", label: "4. उभयलिङ्ग-प्रयोगः", desc: "सन्दर्भानुसार प्रयुक्त पद।", rows: [["उदाहरण", "कविः (पुं.)", "मित्रम् (नपुं.)", "प्रजा (स्त्री.)"]] },
+        { id: "l5", label: "5. विशेषण-लिङ्गम्", desc: "विशेष्य के लिङ्गानुसार बदलने वाले शब्द।", rows: [["उदाहरण", "सुन्दरः", "सुन्दरी", "सुन्दरम्"]] },
+        { id: "l6", label: "6. अव्यय / अलिङ्गम्", desc: "जिनका रूप नहीं बदलता।", rows: [["उदाहरण", "अत्र", "अद्य", "सह"]] }
+      ],
+      karaka: [
+        {
+          id: "k_all", label: "सभी 6 कारक व विभक्तियाँ",
+          desc: "संस्कृत में मुख्यतः 6 कारक माने जाते हैं।",
+          rows: [
+            ["कर्ता", "प्रथमा", "ने / शून्य", "रामः गच्छति।"],
+            ["कर्म", "द्वितीया", "को", "सः ग्रन्थं पठति।"],
+            ["करण", "तृतीया", "से / के द्वारा", "सा कलमेन लिखति।"],
+            ["सम्प्रदान", "चतुर्थी", "के लिए", "गुरुः शिष्याय फलं ददाति।"],
+            ["अपादान", "पञ्चमी", "से (अलग होना)", "वृक्षात् पर्णं पतति।"],
+            ["अधिकरण", "सप्तमी", "में / पर", "जले मीनाः सन्ति।"]
+          ]
+        }
+      ],
+      sandhi: [
+        {
+          id: "s_swara", label: "स्वर सन्धि",
+          desc: "स्वर के बाद स्वर आने पर होने वाला विकार।",
+          rows: [
+            ["दीर्घ", "विद्या + आलयः", "विद्यालयः", "अ/आ + अ/आ = आ"],
+            ["गुण", "सुर + ईशः", "सुरेशः", "अ/आ + इ/ई = ए"],
+            ["वृद्धि", "एक + एकम्", "एकैकम्", "अ/आ + ए/ऐ = ऐ"],
+            ["यण्", "प्रति + एकम्", "प्रत्येकम्", "इ/ई + असमान स्वर = य्"],
+            ["अयादि", "ने + अनम्", "नयनम्", "ए + अ = अय्"]
+          ]
+        },
+        {
+          id: "s_vyanjana", label: "व्यञ्जन सन्धि",
+          desc: "व्यञ्जन के बाद स्वर या व्यञ्जन आने से होने वाला परिवर्तन।",
+          rows: [
+            ["जश्त्व", "वाक् + ईशः", "वागीशः", "क् का ग्"],
+            ["अनुस्वार", "त्वम् + करोमि", "त्वं करोमि", "म् का अनुस्वार"],
+            ["श्चुत्व", "सत् + चित्", "सच्चित्", "त् का च्"]
+          ]
+        },
+        {
+          id: "s_visarga", label: "विसर्ग सन्धि (विस्तृत)",
+          desc: "विसर्ग (ः) के बाद स्वर या व्यञ्जन आने पर होने वाले मुख्य रूप।",
+          rows: [
+            ["उत्त्व", "मनः + रथः", "मनोरथः", "अः + घोष व्यञ्जन = ओ"],
+            ["उत्त्व", "तपः + वनम्", "तपोवनम्", "अः + व = ओ"],
+            ["सत्त्व", "नमः + ते", "नमस्ते", "ः + त्/थ् = स्"],
+            ["सत्त्व", "निः + छलः", "निश्छलः", "ः + च्/छ् = श्"],
+            ["सत्त्व", "दुः + तरम्", "दुस्तरम्", "ः + त् = स्"],
+            ["रेफ़ (रुत्व)", "पुनः + अपि", "पुनरपि", "अः + स्वर = अर्"],
+            ["रेफ़ (रुत्व)", "प्रातः + एव", "प्रातरैव", "अः + ए = अरै"],
+            ["विसर्ग लोप", "सः + गच्छति", "स गच्छति", "सः/एषः के आगे व्यञ्जन पर विसर्ग लोप"]
+          ]
+        }
+      ]
+    };
+
+    let currentMain = "shabdarup";
+    let currentSub = { shabdarup: "rama", linga: "l1", karaka: "k_all", sandhi: "s_swara" };
+
+    function switchGrammarTab(mainKey, btn) {
+      currentMain = mainKey;
+      document.querySelectorAll("#grammarMainTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGrammar();
+    }
+
+    function renderGrammar() {
+      const subs = GRAMMAR[currentMain];
+      const subWrap = document.getElementById("grammarSubTabs");
+      subWrap.innerHTML = "";
+      subs.forEach(item => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab-btn" + (currentSub[currentMain] === item.id ? " active" : "");
+        b.textContent = item.label;
+        b.onclick = () => { currentSub[currentMain] = item.id; renderGrammar(); };
+        subWrap.appendChild(b);
+      });
+      const activeItem = subs.find(x => x.id === currentSub[currentMain]) || subs[0];
+      const headers = currentMain === "shabdarup"
+        ? ["विभक्ति", "एकवचनम्", "द्विवचनम्", "बहुवचनम्"]
+        : currentMain === "karaka"
+          ? ["कारक", "विभक्ति", "चिह्न", "उदाहरण"]
+          : currentMain === "sandhi"
+            ? ["प्रकार", "विच्छेद", "सन्धि रूप", "नियम"]
+            : ["वर्ग", "उदाहरण 1", "उदाहरण 2", "उदाहरण 3"];
+      document.getElementById("grammarPanel").innerHTML = `
+        <h3 style="margin:0 0 6px; color:var(--maroon-dark);">${activeItem.label}</h3>
+        <p class="muted" style="margin:0 0 10px;">${activeItem.desc}</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+            <tbody>${activeItem.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>const DAYS   { day: 1, title: "वर्णमाला व देवनागरी", points: ["स्वर-व्यंजन व उच्चारण स्थान।", "कीबोर्ड सेटअप।"] },
+      { day: 2, title: "षड् लिङ्ग व संज्ञा", points: ["पुं, स्त्री, नपुं व विशेषण लिङ्ग।", "दैनिक अभिवादन।"] },
+      { day: 3, title: "शब्द रूप व सर्वनाम", points: ["राम, लता, फल, हरि, अस्मद्, युष्मद्, तत्।", "वाक्य में प्रयोग।"] },
+      { day: 4, title: "कारक व विभक्ति", points: ["प्रथमा से सप्तमी।", "प्रश्न निर्माण।"] },
+      { day: 5, title: "संख्या, समय व शब्दकोश", points: ["1–100 संख्याएँ।", "रसोई, फल, पुष्प, यंत्र।"] },
+      { day: 6, title: "सन्धि व विच्छेद", points: ["स्वर, व्यञ्जन, विसर्ग।", "सुभाषित।"] },
+      { day: 7, title: "अनुवाद अभ्यास व प्रमाण पत्र", points: ["अनुवादक से अभ्यास।", "प्रमाण पत्र प्रिंट।"] }
+    ];
+    const NUMBERS = [
+      ["1","एकम्"],["2","द्वे"],["3","त्रीणि"],["4","चत्वारि"],["5","पञ्च"],
+      ["6","षट्"],["7","सप्त"],["8","अष्ट"],["9","नव"],["10","दश"],
+      ["11","एकादश"],["12","द्वादश"],["13","त्रयोदश"],["14","चतुर्दश"],["15","पञ्चदश"],
+      ["16","षोडश"],["17","सप्तदश"],["18","अष्टादश"],["19","नवदश"],["20","विंशतिः"],
+      ["30","त्रिंशत्"],["40","चत्वारिंशत्"],["50","पञ्चाशत्"],["60","षष्टिः"],
+      ["70","सप्ततिः"],["80","अशीतिः"],["90","नवतिः"],["100","शतम्"]
+    ];
+    const VOCAB = [
+      { cat: "kitchen", CATLABEL≤\\> "रसोई", skt: "स्थाली", hi: "पतीला/तवा" },
+      { cat: "kitchen", catLabel: "रसोई", skt: "दर्वी", hi: "कलछी" },
+      { cat: "kitchen", catLabel: "रसोई", skt: "पेषणी", hi: "सिल-बट्टा" },
+      { cat: "kitchen", catLabel: "रसोई", skt: "चषकः", hi: "गिलास" },
+      { cat: "fruits", catLabel: "फल", skt: "आम्रम्", hi: "आम" },
+      { cat: "fruits", catLabel: "फल", skt: "कदलीफलम्", hi: "केला" },
+      { cat: "fruits", catLabel: "फल", skt: "दाडिमम्", hi: "अनार" },
+      { cat: "fruits", catLabel: "फल", skt: "नारिकेलम्", hi: "नारियल" },
+      { cat: "flowers", catLabel: "पुष्प", skt: "कमलम्", hi: "कमल" },
+      { cat: "flowers", catLabel: "पुष्प", skt: "पाटलम्", hi: "गुलाब" },
+      { cat: "flowers", catLabel: "पुष्प", skt: "जपाकुसुमम्", hi: "गुड़हल" },
+      { cat: "gadgets", catLabel: "यंत्र", skt: "सङ्गणकः", hi: "कंप्यूटर" },
+      { cat: "gadgets", catLabel: "यंत्र", skt: "दूरभाषयन्त्रम्", hi: "स्मार्टफोन" },
+      { cat: "gadgets", catLabel: "यंत्र", skt: "शीतकयन्त्रम्", hi: "फ्रिज" },
+      { cat: "animals", catLabel: "पशु-पक्षी", skt: "धेनुः", hi: "गाय" },
+      { cat: "animals", catLabel: "पशु-पक्षी", skt: "मयूरः", hi: "मोर" },
+      { cat: "colors", catLabel: "रंग", skt: "रक्तः", hi: "लाल" },
+      { cat: "colors", catLabel: "रंग", skt: "हरितः", hi: "हरा" },
+      { cat: "body", catLabel: "अंग", skt: "नेत्रम्", hi: "आँख" },
+      { cat: "body", catLabel: "अंग", skt: "हस्तः", hi: "हाथ" }
+    ];
+    const QUIZ = [
+      { q: "1. 'रामः' किस विभक्ति का रूप है?", opts: ["प्रथमा एकवचन", "षष्ठी बहुवचन", "सप्तमी एकवचन"], ans: 0 },
+      { q: "2. 'विद्यालयः' का विच्छेद क्या है?", opts: ["विद्या + आलयः", "विद्य + आलयः", "विद्या + लयः"], ans: 0 },
+      { q: "3. 'वृक्षात् पर्णं पतति' में कौन-सा कारक है?", opts: ["अपादान", "करण", "अधिकरण"], ans: 0 },
+      { q: "4. 'अहम्' किस सर्वनाम का रूप है?", opts: ["अस्मद्", "युष्मद्", "तत्"], ans: 0 }
+    ];
+
+    const STORAGE_KEY = "saral_sanskrit_pure_v1";
+    let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let activeDay = 1;
+    let activeCat = "all";
+    let quizAnswers = {};
+
+    function saveDays() { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); renderSyllabus(); renderCert(); }
+    function renderSyllabus() {
+      const tabs = document.getElementById("dayTabs"); tabs.innerHTML = "";
+      DAYS.forEach(d => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "tab-btn" + (d.day === activeDay ? " active" : "");
+        b.textContent = `दिन ${d.day}${completed.includes(d.day) ? " ✓" : ""}`;
+        b.onclick = () => { activeDay = d.day; renderSyllabus(); };
+        tabs.appendChild(b);
+      });
+      const cur = DAYS.find(d => d.day === activeDay);
+      document.getElementById("dayCard").innerHTML = `<h3>दिन ${cur.day}: ${cur.title}</h3><ul>${cur.points.map(p => `<li>${p}</li>`).join("")}</ul>`;
+      const pct = Math.round((completed.length / 7) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `पूर्णता: ${completed.length} / 7 दिन (${pct}%)`;
+      document.getElementById("toggleDayBtn").textContent = completed.includes(activeDay) ? "पूर्ण चिह्न हटाएँ" : "इस दिन को पूर्ण चिह्नित करें";
+    }
+    function toggleCurrentDay() { completed = completed.includes(activeDay) ? completed.filter(x => x !== activeDay) : [...completed, activeDay]; saveDays(); }
+    function completeAllDays() { completed = [1,2,3,4,5,6,7]; saveDays(); }
+    function renderNumbers() { document.getElementById("numGrid").innerHTML = NUMBERS.map(([n,s]) => `<div class="num-chip"><strong>${n}</strong><span>${s}</span></div>`).join(""); }
+    function renderVocab() {
+      const cats = [["all","सभी"],["kitchen","रसोई"],["fruits","फल"],["flowers","पुष्प"],["gadgets","यंत्र"],["animals","पशु-पक्षी"],["colors","रंग"],["body","अंग"]];
+      const ct = document.getElementById("catTabs"); ct.innerHTML = "";
+      cats.forEach(([k,l]) => { const b = document.createElement("button"); b.type="button"; b.className="tab-btn"+(activeCat===k?" active":""); b.textContent=l; b.onclick=()=>{activeCat=k;renderVocab();}; ct.appendChild(b); });
+      const q = (document.getElementById("vocabSearch").value || "").trim().toLowerCase();
+      const list = VOCAB.filter(v => (activeCat==="all" || v.cat===activeCat) && (!q || (v.skt+v.hi).toLowerCase().includes(q)));
+      document.getElementById("vocabGrid").innerHTML = list.map(v => `<div class="vocab-item"><div class="vocab-cat">${v.catLabel}</div><div class="vocab-skt">${v.skt}</div><div>हिंदी: ${v.hi}</div></div>`).join("");
+    }
+    function renderQuiz() {
+      document.getElementById("quizContainer").innerHTML = QUIZ.map((item,qi) => `<div class="quiz-q"><strong>${item.q}</strong><div class="quiz-opts">${item.opts.map((o,oi)=>`<button type="button" class="opt-btn ${quizAnswers[qi]===oi?"selected":""}" onclick="quizAnswers[${qi}]=${oi};renderQuiz();">${o}</button>`).join("")}</div></div>`).join("");
+    }
+    function gradeQuiz() {
+      let s = 0; QUIZ.forEach((item,qi)=>{ if(quizAnswers[qi]===item.ans) s++; });
+      const r = document.getElementById("quizResult"); r.style.display="block"; r.innerHTML = `<strong>स्कोर: ${s} / ${QUIZ.length}</strong>`;
+    }
+    function resetQuiz() { quizAnswers = {}; document.getElementById("quizResult").style.display="none"; renderQuiz(); }
+    function renderCert() {
+      const raw = document.getElementById("learnerName").value.trim();
+      document.getElementById("certName").textContent = raw || "प्रिय शिक्षार्थी";
+      document.getElementById("certDate").textContent = new Date().toLocaleDateString("hi-IN");
+      document.getElementById("certStatus").textContent = completed.length===7 ? "ने सभी 7 दिन सफलतापूर्वक पूर्ण किए।" : `ने ${completed.length}/7 दिन पूर्ण किए (प्रीव्यू मोड)।`;
+    }
+    function printCertificate() { document.body.classList.remove("print-receipt-mode"); window.print(); }
+    function pickAmount(v, el) { document.getElementById("customAmt").value=v; document.querySelectorAll(".amt-btn").forEach(b=>b.classList.remove("active")); el.classList.add("active"); }
+    function confirmDonation() {
+      const amt = Number(document.getElementById("customAmt").value || 0);
+      const name = (document.getElementById("donorName").value || "संस्कृत प्रेमी").trim();
+      if (amt <= 0) return;
+      document.getElementById("receiptContent").innerHTML = `<strong>सहयोग पावती</strong> • दाता: <strong>${name}</strong> • राशि: <strong>₹${amt}</strong> • UPI: <strong>8005100568@ybl</strong> • A/C: <strong>38629920592</strong> • अनुमोदन: <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong>`;
+      document.getElementById("receiptBox").style.display = "block";
+    }
+    function  UTL-8 (ENCODING)</
