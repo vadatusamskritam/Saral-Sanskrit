@@ -1,110 +1,143 @@
- Satyam Mishra: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" /> 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सरल संस्कृत — 7-दिवसीय डिजिटल कोर्स | सत्यम् मिश्रा (GOLD MEDALIST)</title>
-  <meta name="theme-color" content="#7c1d1d" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>सरल संस्कृत — Final App Portal | सत्यम् मिश्रा (GOLD MEDALIST, University of Lucknow)</title>
+  <meta name="theme-color" content="#6e1616" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
       --cream: #fdf7ec;
-      --cream-2: #f7ebd6;
+      --cream-2: #f6e8cf;
       --maroon: #6e1616;
-      --maroon-dark: #490c0c;
+      --maroon-dark: #460b0b;
       --saffron: #d96b14;
       --gold: #c9972c;
       --ink: #241612;
-      --muted: #5e473c;
-      --border: #e3c89b;
+      --muted: #5b453b;
+      --border: #e1c391;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background: var(--cream);
       color: var(--ink);
       line-height: 1.65;
+      padding-bottom: 74px;
     }
     a { color: inherit; text-decoration: none; }
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(73, 12, 12, 0.96);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(70, 11, 11, 0.97);
       color: #fff8eb;
       border-bottom: 2px solid var(--gold);
       backdrop-filter: blur(8px);
     }
     .nav {
-      max-width: 1140px; margin: 0 auto; padding: 12px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid var(--gold); object-fit: cover; }
-    .brand strong { display: block; font-size: 1.05rem; }
-    .brand small { color: #f6dca6; font-size: 0.78rem; }
-    nav.links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.9rem; }
-    nav.links a { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,248,235,0.2); }
-    nav.links a:hover { background: rgba(201,151,44,0.22); }
-    .container { max-width: 1140px; margin: 0 auto; padding: 24px 18px 56px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #7d1b1b, #3a0909); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand strong { display: block; font-size: 1rem; line-height: 1.2; }
+    .brand small { color: #f7dca8; font-size: 0.72rem; display: block; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; }
+    .top-links a { padding: 5px 9px; border-radius: 8px; border: 1px solid rgba(255,248,235,0.22); }
+    .top-links a:hover { background: rgba(201,151,44,0.24); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 18px 14px 32px; }
     .hero {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
       background: linear-gradient(135deg, #fffaf0, var(--cream-2));
-      border: 1.5px solid var(--border); border-radius: 20px; padding: 24px;
-      box-shadow: 0 12px 30px rgba(73,12,12,0.08);
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 20px;
+      box-shadow: 0 10px 26px rgba(70,11,11,0.08);
     }
     .badge {
-      display: inline-block; background: var(--maroon); color: #ffe7b3;
-      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      display: inline-block; background: var(--maroon); color: #ffe8b8;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
     }
-    h1 { margin: 12px 0 10px; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--maroon-dark); line-height: 1.25; }
-    .hero-media img {
-      width: 100%; border-radius: 16px; border: 2px solid var(--gold); display: block;
+    h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 3vw, 2.2rem); color: var(--maroon-dark); line-height: 1.25; }
+    .hero-art {
+      background: linear-gradient(145deg, #5c1212, #8a2813);
+      border: 2px solid var(--gold); border-radius: 16px; padding: 18px; text-align: center; color: #fff4dc;
     }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600;
-      font-size: 0.95rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 0.9rem;
     }
     .btn-primary { background: linear-gradient(135deg, var(--saffron), var(--maroon)); color: #fff; }
     .btn-outline { background: #fff; color: var(--maroon-dark); border: 1.5px solid var(--maroon); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    section { margin-top: 32px; background: #fffdf8; border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-    h2 { margin: 0 0 8px; color: var(--maroon); font-size: 1.4rem; }
-    .muted { color: var(--muted); font-size: 0.95rem; }
-    .progress-wrap { background: #ead7b7; border-radius: 999px; height: 12px; overflow: hidden; margin: 12px 0 18px; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--saffron), var(--gold)); transition: width 0.25s; }
-    .day-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .day-tab { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--cream); cursor: pointer; font-weight: 600; }
-    .day-tab.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
-    .day-card { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .cert-box {
-      background: linear-gradient(180deg, #fffdf7, #f9edd6);
-      border: 4px double var(--gold); border-radius: 16px; padding: 28px; text-align: center;
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    section { margin-top: 22px; background: #fffdf8; border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    h2 { margin: 0 0 6px; color: var(--maroon); font-size: 1.32rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .card { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .tab-btn {
+      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--cream); cursor: pointer; font-weight: 600; font-size: 0.86rem;
     }
-    .cert-name { font-size: 1.8rem; font-weight: 700; color: var(--maroon-dark); margin: 10px 0; }
-    .sig-row { display: flex; justify-content: space-between; gap: 20px; margin-top: 26px; padding-top: 14px; border-top: 1px dashed var(--gold); flex-wrap: wrap; }
-    .amt-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .amt-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--maroon); background: #fff; cursor: pointer; font-weight: 600; }
-    .amt-btn.active { background: var(--maroon); color: #fff; }
-    input, select {
+    .tab-btn.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    textarea, input, select {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.95rem; margin-top: 6px;
+      background: #fff; font-size: 0.94rem; margin-top: 5px; font-family: inherit;
     }
-    .copy-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px;
+    .out-box { background: #fff9ee; border: 2px solid var(--gold); border-radius: 14px; padding: 14px; margin-top: 10px; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; font-size: 0.9rem; }
+    th { background: var(--maroon); color: #fff5e0; }
+    .progress-wrap { background: #ead7b7; border-radius: 999px; height: 11px; overflow: hidden; margin: 10px 0 6px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--saffron), var(--gold)); transition: width 0.25s; }
+    .num-chip { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+    .num-chip strong { display: block; color: var(--maroon); font-size: 1.08rem; }
+    .vocab-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .vocab-skt { font-size: 1.08rem; font-weight: 700; color: var(--maroon-dark); }
+    .vocab-cat { font-size: 0.74rem; color: var(--saffron); font-weight: 700; }
+    .quiz-q { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; margin-top: 7px; }
+    .opt-btn { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; text-align: left; font-size: 0.88rem; }
+    .opt-btn.selected { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .cert-box { background: linear-gradient(180deg, #fffdf7, #f8ebd3); border: 4px double var(--gold); border-radius: 16px; padding: 22px; text-align: center; }
+    .cert-name { font-size: 1.7rem; font-weight: 700; color: var(--maroon-dark); margin: 8px 0; }
+    .sig-row { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 12px; border-top: 1px dashed var(--gold); flex-wrap: wrap; font-size: 0.9rem; }
+    .amt-btns { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .amt-btn { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--maroon); background: #fff; cursor: pointer; font-weight: 600; }
+    .amt-btn.active { background: var(--maroon); color: #fff; }
+    .copy-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-top: 9px; }
+    .receipt { margin-top: 14px; padding: 15px; border-radius: 12px; background: #eef9f0; border: 1.5px solid #6ab37e; display: none; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--maroon-dark); border-top: 2px solid var(--gold);
+      display: grid; grid-template-columns: repeat(5, 1fr); text-align: center;
     }
-    .receipt {
-      margin-top: 14px; padding: 14px; border-radius: 12px; background: #eef9f0; border: 1px solid #86c697; display: none;
+    .bottom-nav a { color: #ffe9be; padding: 8px 4px; font-size: 0.72rem; font-weight: 600; }
+    .bottom-nav a span { display: block; font-size: 1rem; margin-bottom: 1px; }
+    footer { margin-top: 26px; background: var(--maroon-dark); color: #fff5e0; padding: 20px 14px; text-align: center; font-size: 0.88rem; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .top-links { display: none; }
     }
-    footer {
-      margin-top: 36px; background: var(--maroon-dark); color: #fff5e0; padding: 24px 18px; text-align: center;
-    }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    body.print-receipt-mode .container > section:not(#donate),
+    body.print-receipt-mode #donate > :not(#receiptBox),
+    body.print-receipt-mode header,
+    body.print-receipt-mode .bottom-nav,
+    body.print-receipt-mode footer { display: none !important; }
     @media print {
-      header, nav, .no-print, footer { display: none !important; }
-      body { background: #fff; }
-      section { border: none; box-shadow: none; padding: 0; }
+      header, .bottom-nav, .no-print, footer { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      section { border: none; box-shadow: none; padding: 0; margin-top: 0; }
+      body:not(.print-receipt-mode) #donate { display: none !important; }
     }
   </style>
 </head>
@@ -112,386 +145,97 @@
   <header>
     <div class="nav">
       <div class="brand">
-        <img src="watermarked_img_6572517920418459965.png" alt="सरल संस्कृत ऐप आइकन" />
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="28" stroke="#f5d07a" stroke-width="2.5"/>
+            <path d="M32 14C26 24 18 28 18 37c0 8 6.3 13 14 13s14-5 14-13c0-9-8-13-14-23z" fill="#f5d07a"/>
+            <path d="M22 38h20M32 24v20" stroke="#460b0b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div>
-          <strong>सरल संस्कृत (7-दिवसीय कोर्स)</strong>
-          <small>संस्थापक: सत्यम् मिश्रा — GOLD MEDALIST</small>
+          <strong>सरल संस्कृत</strong>
+          <small>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</small>
         </div>
       </div>
-      <nav class="links">
-        <a href="#syllabus">पाठ्यक्रम</a>
-        <a href="#install">ऐप इंस्टॉल</a>
+      <nav class="top-links">
         <a href="#translator">अनुवादक</a>
-        <a href="#grammar-hub">शब्द रूप व व्याकरण</a>
-        <a href="#syllabus">7-दिवसीय कोर्स</a>
-        <a href="#numbers">संख्या (1–100)</a>
+        <a href="#grammar-hub">व्याकरण</a>
+        <a href="#syllabus">7-दिन कोर्स</a>
+        <a href="#numbers">संख्या</a>
         <a href="#vocab">शब्दकोश</a>
         <a href="#quiz">क्विज़</a>
         <a href="#certificate">प्रमाण पत्र</a>
-        <a href="#donate">संवर्धन दान</a>
+        <a href="#donate">सहयोग</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" id="home">
       <div>
-        <span class="badge">AI-सहायित डिजिटल शिक्षण • 7 दिन में आधार</span>
-        <h1>अब संस्कृत सीखें केवल एक सप्ताह में — कंप्यूटर और स्मार्टफोन से</h1>
+        <span class="badge">PWA ऐप • ऑफ़लाइन-रेडी डिजिटल पोर्टल</span>
+        <h1>अब संस्कृत सीखें केवल 7 दिन में — अनुवादक, शब्द रूप, सन्धि और शब्दकोश सहित</h1>
         <p class="muted">
-          यह पोर्टल <strong>सत्यम् मिश्रा (GOLD MEDALIST)</strong> के मार्गदर्शन में तैयार किया गया है। यहाँ आपको प्रतिदिन के व्यवस्थित पाठ, व्यावहारिक उदाहरण, प्रगति ट्रैकर, डिजिटल प्रमाण पत्र और संस्कृत संवर्धन सहयोग का माध्यम एक ही जगह मिलता है।
-        
-          
-          
-
-  <script>
-    const DAYS = [
-      { day: 1, title: "वर्णमाला, उच्चारण और डिजिटल इनपुट", points: ["स्वर (अ–औ) व व्यंजन (क–ह) की पहचान।", "कण्ठ्य, तालव्य, मूर्धन्य, दन्त्य और ओष्ठ्य उच्चारण।", "स्मार्टफोन व कंप्यूटर पर देवनागरी टाइपिंग सेटअप।"] },
-      { day: 2, title: "संज्ञा, लिंग और अभिवादन", points: ["पुल्लिंग (रामः), स्त्रीलिंग (लता), नपुंसकलिंग (फलम्)।", "दैनिक शिष्टाचार: नमस्कारः, सुप्रभातम्, धन्यवादः।", "वस्तुओं के नाम पहचानने का अभ्यास।"] },
-      { day: 3, title: "क्रियापद और सरल वाक्य", points: ["लट् लकार (वर्तमान काल) के मूल रूप।", "एकवचन, द्विवचन और बहुवचन में वाक्य बनाना।", "अहम्, त्वम्, सः/सा के साथ प्रयोग।"] },
-      { day: 4, title: "कारक, विभक्ति और प्रश्न निर्माण", points: ["प्रथमा से सप्तमी विभक्ति का व्यावहारिक परिचय।", "कः, का, किम्, कुत्र, कदा का उपयोग।", "रोज़मर्रा के 10 प्रश्न-उत्तर।"] },
-      { day: 5, title: "संख्या, समय और संवाद", points: ["एक से शत तक संख्या परिचय।", "घड़ी के अनुसार समय कथन (पञ्चवादनम् आदि)।", "बाज़ार, विद्यालय और घर के छोटे संवाद।"] },
-      { day: 6, title: "संधि, उपसर्ग और सुभाषित", points: ["स्वर संधि के सरल उदाहरण व विच्छेद।", "उपसर्गों से अर्थ में परिवर्तन।", "2 सुभाषितों का भावार्थ व उच्चारण।"] },
-      { day: 7, title: "पुनरावृत्ति, स्व-मूल्यांकन और प्रमाण पत्र", points: ["दिन 1–6 के मुख्य नियमों का दोहराव।", "स्वयं का छोटा परिचय संस्कृत में बोलना।", "पूर्णता प्रमाण पत्र डाउनलोड व साझा करना।"] }
-    ];
-
-    const STORAGE_KEY = "saral_sanskrit_days_v1";
-    let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let activeDay = 1;
-
-    function saveDays() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
-      renderSyllabus();
-      renderCert();
-    }
-
-    function renderSyllabus() {
-      const tabs = document.getElementById("dayTabs");
-      tabs.innerHTML = "";
-      DAYS.forEach(d => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const done = completed.includes(d.day);
-        btn.className = "day-tab" + (d.day === activeDay ? " active" : "");
-        btn.textContent = `दिन ${d.day}${done ? " ✓" : ""}`;
-        btn.onclick = () => { activeDay = d.day; renderSyllabus(); };
-        tabs.appendChild(btn);
-      });
-
-      const current = DAYS.find(d => d.day === activeDay);
-      const card = document.getElementById("dayCard");
-      card.innerHTML = `<h3>दिन ${current.day}: ${current.title}</h3><ul>${current.points.map(p => `<li>${p}</li>`).join("")}</ul>`;
-
-      const pct = Math.round((completed.length / 7) * 100);
-      document.getElementById("progressBar").style.width = pct + "%";
-      document.getElementById("progressText").textContent = `पूर्णता: ${completed.length} / 7 दिन (${pct}%)`;
-
-      const isDone = completed.includes(activeDay);
-      document.getElementById("toggleDayBtn").textContent = isDone ? "पूर्ण चिह्न हटाएँ" : "इस दिन को पूर्ण चिह्नित करें";
-    }
-
-    function toggleCurrentDay() {
-      if (completed.includes(activeDay)) {
-        completed = completed.filter(x => x !== activeDay);
-      } else {
-        completed.push(activeDay);
-      }
-      saveDays();
-    }
-
-    function completeAllDays() {
-      completed = [1, 2, 3, 4, 5, 6, 7];
-      saveDays();
-    }
-
-    function renderCert() {
-      const raw = document.getElementById("learnerName").value.trim();
-      document.getElementById("certName").textContent = raw || "प्रिय शिक्षार्थी";
-      document.getElementById("certDate").textContent = new Date().toLocaleDateString("hi-IN");
-      const status = document.getElementById("certStatus");
-      if (completed.length === 7) {
-        status.textContent = "ने “सरल संस्कृत — 7-दिवसीय डिजिटल कोर्स” के सभी 7 दिन सफलतापूर्वक पूर्ण किए।";
-      } else {
-        status.textContent = `ने “सरल संस्कृत — 7-दिवसीय डिजिटल कोर्स” के अंतर्गत ${completed.length}/7 दिन पूर्ण किए (प्रीव्यू मोड)।`;
-      }
-    }
-
-    function pickAmount(val, el) {
-      document.getElementById("customAmt").value = val;
-      document.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-    }
-
-    function confirmDonation() {
-      const amt = Number(document.getElementById("customAmt").value || 0);
-      const name = (document.getElementById("donorName").value || "संस्कृत प्रेमी").trim();
-      if (amt <= 0) return;
-      const box = document.getElementById("receiptBox");
-      box.style.display = "block";
-      box.innerHTML = `
-        <strong>सहयोग पावती (संस्कृत संवर्धन)</strong><br />
-        दाता: <strong>${name}</strong> • राशि: <strong>₹${amt}</strong> • दिनांक: ${new Date().toLocaleDateString("hi-IN")}<br />
-        अनुमोदन: <strong>सत्यम् मिश्रा — GOLD MEDALIST</strong> (कृपया UPI/बैंक ऐप में भुगतान पूरा कर संदर्भ संख्या सुरक्षित रखें।)
-      `;
-    }
-
-    function copyText(id) {
-      const text = document.getElementById(id).textContent.trim();
-      navigator.clipboard?.writeText(text);
-    }
-
-    renderSyllabus();
-    renderCert();
-  </script>
-</body>
-</html>
-[24/12, 10:45 am] Satyam Mishra: <!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सरल संस्कृत — विस्तृत डिजिटल पोर्टल | सत्यम् मिश्रा (GOLD MEDALIST)</title>
-  <meta name="theme-color" content="#6e1616" />
-  <style>
-    :root {
-      --cream: #fdf7ec;
-      --cream-2: #f6e8cf;
-      --maroon: #6e1616;
-      --maroon-dark: #460b0b;
-      --saffron: #d96b14;
-      --gold: #c9972c;
-      --ink: #241612;
-      --muted: #5b453b;
-      --border: #e1c391;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(70, 11, 11, 0.97);
-      color: #fff8eb;
-      border-bottom: 2px solid var(--gold);
-      backdrop-filter: blur(8px);
-    }
-    .nav {
-      max-width: 1180px; margin: 0 auto; padding: 12px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid var(--gold); object-fit: cover; }
-    .brand strong { display: block; font-size: 1.05rem; }
-    .brand small { color: #f7dca8; font-size: 0.78rem; }
-    nav.links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; }
-    nav.links a { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,248,235,0.22); }
-    nav.links a:hover { background: rgba(201,151,44,0.24); }
-    .container { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
-    .hero {
-      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: center;
-      background: linear-gradient(135deg, #fffaf0, var(--cream-2));
-      border: 1.5px solid var(--border); border-radius: 22px; padding: 24px;
-      box-shadow: 0 12px 32px rgba(70,11,11,0.08);
-    }
-    .badge {
-      display: inline-block; background: var(--maroon); color: #ffe8b8;
-      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-    }
-    h1 { margin: 12px 0 10px; font-size: clamp(1.65rem, 3vw, 2.45rem); color: var(--maroon-dark); line-height: 1.24; }
-    .hero-media img { width: 100%; border-radius: 16px; border: 2px solid var(--gold); display: block; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 0.92rem;
-    }
-    .btn-primary { background: linear-gradient(135deg, var(--saffron), var(--maroon)); color: #fff; }
-    .btn-outline { background: #fff; color: var(--maroon-dark); border: 1.5px solid var(--maroo 
-    <!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सरल संस्कृत — अनुवादक व व्याकरण पोर्टल | सत्यम् मिश्रा (GOLD MEDALIST, University of Lucknow)</title>
-  <meta name="theme-color" content="#6e1616" />
-  <style>
-    :root {
-      --cream: #fdf7ec;
-      --cream-2: #f6e8cf;
-      --maroon: #6e1616;
-      --maroon-dark: #460b0b;
-      --saffron: #d96b14;
-      --gold: #c9972c;
-      --ink: #241612;
-      --muted: #5b453b;
-      --border: #e1c391;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(70, 11, 11, 0.97);
-      color: #fff8eb;
-      border-bottom: 2px solid var(--gold);
-      backdrop-filter: blur(8px);
-    }
-    .nav {
-      max-width: 1220px; margin: 0 auto; padding: 12px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid var(--gold); object-fit: cover; }
-    .brand strong { display: block; font-size: 1.05rem; }
-    .brand small { color: #f7dca8; font-size: 0.78rem; }
-    nav.links { display: flex; flex-wrap: wrap; gap: 7px; font-size: 0.85rem; }
-    nav.links a { padding: 6px 9px; border-radius: 8px; border: 1px solid rgba(255,248,235,0.22); }
-    nav.links a:hover { background: rgba(201,151,44,0.24); }
-    .container { max-width: 1220px; margin: 0 auto; padding: 24px 18px 64px; }
-    .hero {
-      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: center;
-      background: linear-gradient(135deg, #fffaf0, var(--cream-2));
-      border: 1.5px solid var(--border); border-radius: 22px; padding: 24px;
-      box-shadow: 0 12px 32px rgba(70,11,11,0.08);
-    }
-    .badge {
-      display: inline-block; background: var(--maroon); color: #ffe8b8;
-      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-    }
-    h1 { margin: 12px 0 10px; font-size: clamp(1.6rem, 3vw, 2.35rem); color: var(--maroon-dark); line-height: 1.24; }
-    .hero-media img { width: 100%; border-radius: 16px; border: 2px solid var(--gold); display: block; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 0.92rem;
-    }
-    .btn-primary { background: linear-gradient(135deg, var(--saffron), var(--maroon)); color: #fff; }
-    .btn-outline { background: #fff; color: var(--maroon-dark); border: 1.5px solid var(--maroon); }
-    .btn-sm { padding: 7px 12px; font-size: 0.84rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    section { margin-top: 30px; background: #fffdf8; border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
-    h2 { margin: 0 0 8px; color: var(--maroon); font-size: 1.45rem; }
-    .muted { color: var(--muted); font-size: 0.95rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .card { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .tab-btn {
-      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--cream); cursor: pointer; font-weight: 600; font-size: 0.9rem;
-    }
-    .tab-btn.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
-    textarea, input, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.95rem; margin-top: 6px; font-family: inherit;
-    }
-    .out-box {
-      background: #fff9ee; border: 2px solid var(--gold); border-radius: 14px; padding: 16px; margin-top: 12px;
-    }
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
-    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; font-size: 0.92rem; }
-    th { background: var(--maroon); color: #fff5e0; }
-    .progress-wrap { background: #ead7b7; border-radius: 999px; height: 12px; overflow: hidden; margin: 12px 0 8px; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--saffron), var(--gold)); transition: width 0.25s; }
-    .num-chip { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
-    .num-chip strong { display: block; color: var(--maroon); font-size: 1.15rem; }
-    .vocab-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .vocab-skt { font-size: 1.12rem; font-weight: 700; color: var(--maroon-dark); }
-    .vocab-cat { font-size: 0.76rem; color: var(--saffron); font-weight: 700; }
-    .quiz-q { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
-    .opt-btn { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; text-align: left; }
-    .opt-btn.selected { background: var(--maroon); color: #fff; border-color: var(--maroon); }
-    .cert-box { background: linear-gradient(180deg, #fffdf7, #f8ebd3); border: 4px double var(--gold); border-radius: 16px; padding: 28px; text-align: center; }
-    .cert-name { font-size: 1.85rem; font-weight: 700; color: var(--maroon-dark); margin: 10px 0; }
-    .sig-row { display: flex; justify-content: space-between; gap: 20px; margin-top: 26px; padding-top: 14px; border-top: 1px dashed var(--gold); flex-wrap: wrap; }
-    .amt-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .amt-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--maroon); background: #fff; cursor: pointer; font-weight: 600; }
-    .amt-btn.active { background: var(--maroon); color: #fff; }
-    .copy-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 10px; }
-    .receipt { margin-top: 16px; padding: 18px; border-radius: 14px; background: #eef9f0; border: 1.5px solid #6ab37e; display: none; }
-    footer { margin-top: 38px; background: var(--maroon-dark); color: #fff5e0; padding: 26px 18px; text-align: center; }
-    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } }
-    body.print-receipt-mode .container > section:not(#donate),
-    body.print-receipt-mode #donate 
-      <
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class= • अनुवादक + व्याकरण + 7-दिवसीय कोर्स</span>
-        <h1>अब किसी भी भाषा से संस्कृत अनुवाद, शब्द रूप, षड् लिङ्ग, कारक और सन्धि — एक ही पोर्टल में</h1>
-        <p class="muted">
-          <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong> के मार्गदर्शन में निर्मित इस पोर्टल में सेक्शन-वाइज़ व्याकरण तालिकाएँ, ऑफ़लाइन संस्कृत अनुवादक, विस्तृत शब्दकोश, सेल्फ़-टेस्ट, प्रमाण पत्र और संस्कृत संवर्धन सहयोग उपलब्ध है।
+          <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong> के मार्गदर्शन में निर्मित। एक ही जगह पर भाषा-से-संस्कृत अनुवादक, सेक्शन-वाइज़ व्याकरण, 1–100 संख्याएँ, दिन-माह-ऋतु, दैनिक शब्दकोश, क्विज़, प्रमाण पत्र और संस्कृत संवर्धन सहयोग।
         </p>
         <div class="actions no-print">
           <a class="btn btn-primary" href="#translator">अनुवादक खोलें</a>
-          <a class="btn btn-outline" href="#grammar-hub">शब्द रूप देखें</a>
-          <button class="btn btn-outline" type="button" onclick="completeAllDays()">सभी 7 दिन पूर्ण करें</button>
+          <a class="btn btn-outline" href="#grammar-hub">शब्द रूप व व्याकरण</a>
+          <button class="btn btn-outline" type="button" onclick="completeAllDays()">7 दिन पूर्ण करें</button>
         </div>
       </div>
-      <div class="hero-media">
-        <img src="watermarked_img_17623657396769868155.png" alt="डिजिटल कंप्यूटर और स्मार्टफोन से 7 दिन में संस्कृत सीखने का पोस्टर" />
+      <div class="hero-art">
+        <svg width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+          <circle cx="42" cy="42" r="38" stroke="#f5d07a" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path d="M42 14C34 28 22 33 22 46c0 12 9 20 20 20s20-8 20-20c0-13-12-18-20-32z" fill="#f5d07a" opacity="0.92"/>
+          <text x="42" y="51" text-anchor="middle" fill="#460b0b" font-size="22" font-weight="bold">सं</text>
+        </svg>
+        <div style="font-size:1.1rem; font-weight:700; margin-top:6px;">7-दिवसीय डिजिटल संस्कृत कोर्स</div>
+        <div style="font-size:0.85rem; color:#f7dca8;">कंप्यूटर व स्मार्टफोन से सरल अभ्यास</div>
       </div>
     </section>
 
     <section id="translator" class="no-print">
-      <h2>भाषा-से-संस्कृत अनुवादक (Multi-Language to Sanskrit)</h2>
-      <p class="muted">हिंदी, अंग्रेज़ी या अन्य भाषा के शब्द/वाक्य लिखें—यह ऑफ़लाइन इंजन वाक्य-कोश और शब्द-कोश के आधार पर संस्कृत रूपांतरण दिखाता है।</p>
+      <h2>भाषा-से-संस्कृत अनुवादक</h2>
+      <p class="muted">हिंदी, अंग्रेज़ी या अन्य भाषा के शब्द/वाक्य लिखें। यह ऑफ़लाइन इंजन वाक्य-कोश व शब्द-कोश से तुरंत संस्कृत रूपांतरण देता है।</p>
       <div class="grid-2">
         <div>
           <label for="srcLang"><strong>स्रोत भाषा</strong></label>
           <select id="srcLang" onchange="translateToSanskrit()">
             <option value="auto">स्वचालित (हिंदी / अंग्रेज़ी)</option>
-            <option value="hi">हिंदी (Hindi)</option>
-            <option value="en">अंग्रेज़ी (English)</option>
-            <option value="other">अन्य / सामान्य (Other)</option>
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+            <option value="other">अन्य</option>
           </select>
-          <label for="srcText"><strong>अनुवाद के लिए वाक्य या शब्द</strong></label>
-          <textarea id="srcText" rows="4" placeholder="उदाहरण: सुप्रभात, मैं पुस्तक पढ़ता हूँ, पानी, कंप्यूटर, आम..." oninput="translateToSanskrit()"></textarea>
+          <label for="srcText"><strong>वाक्य या शब्द लिखें</strong></label>
+          <textarea id="srcText" rows="3" placeholder="जैसे: सुप्रभात, मैं पुस्तक पढ़ता हूँ, पानी, कंप्यूटर, आम..." oninput="translateToSanskrit()"></textarea>
           <div class="actions">
-            <button class="btn btn-primary" type="button" onclick="translateToSanskrit()">संस्कृत में अनुवाद करें</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="copyElementText('sktOutput')">संस्कृत कॉपी करें</button>
+            <button class="btn btn-primary" type="button" onclick="translateToSanskrit()">अनुवाद करें</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="copyElementText('sktOutput')">कॉपी करें</button>
           </div>
         </div>
         <div class="out-box">
           <strong>संस्कृत रूपांतरण:</strong>
-          <div id="sktOutput" style="font-size:1.2rem; font-weight:700; color:var(--maroon-dark); margin:8px 0;">नमस्कारः।</div>
+          <div id="sktOutput" style="font-size:1.22rem; font-weight:700; color:var(--maroon-dark); margin:8px 0;">नमस्कारः।</div>
           <div id="sktNotes" class="muted"></div>
         </div>
       </div>
     </section>
 
     <section id="grammar-hub" class="no-print">
-      <h2>व्याकरण हब — शब्द रूप, षड् लिङ्ग, कारक व सन्धि (Section-Wise)</h2>
-      <p class="muted">मुख्य विभाग चुनें और उसके भीतर किसी भी विषय पर क्लिक करके पूर्ण सेक्शन-वाइज़ विवरण देखें।</p>
+      <h2>व्याकरण हब — शब्द रूप, षड् लिङ्ग, कारक व सन्धि</h2>
       <div class="tabs" id="grammarMainTabs">
         <button type="button" class="tab-btn active" onclick="switchGrammarTab('shabdarup', this)">शब्द रूप</button>
-        <button type="button" class="tab-btn" onclick="switchGrammarTab('linga', this)">षड् लिङ्ग / लिंग व्यवस्था</button>
+        <button type="button" class="tab-btn" onclick="switchGrammarTab('linga', this)">षड् लिङ्ग</button>
         <button type="button" class="tab-btn" onclick="switchGrammarTab('karaka', this)">कारक व विभक्ति</button>
-        <button type="button" class="tab-btn" onclick="switchGrammarTab('sandhi', this)">सन्धि (संयोग व विच्छेद)</button>
+        <button type="button" class="tab-btn" onclick="switchGrammarTab('sandhi', this)">सन्धि</button>
       </div>
       <div class="tabs" id="grammarSubTabs"></div>
       <div id="grammarPanel" class="out-box"></div>
     </section>
 
     <section id="syllabus">
-      <h2>7-दिवसीय इंटरैक्टिव पाठ्यक्रम</h2>
+      <h2>7-दिवसीय पाठ्यक्रम व प्रगति ट्रैकर</h2>
       <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
       <div id="progressText" class="muted">पूर्णता: 0 / 7 दिन (0%)</div>
       <div class="tabs no-print" id="dayTabs"></div>
@@ -504,15 +248,37 @@
     <section id="numbers" class="no-print">
       <h2>संख्यावाची शब्द (1–100), दिन, माह व ऋतुएँ</h2>
       <div id="numGrid" class="grid-4"></div>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="card">
+          <h3 style="margin:0 0 6px; color:var(--maroon);">सप्ताह के दिन (वासराः)</h3>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li>रविवासरः — रविवार</li><li>सोमवासरः — सोमवार</li><li>मङ्गलवासरः — मंगलवार</li>
+            <li>बुधवासरः — बुधवार</li><li>गुरुवासरः — गुरुवार</li><li>शुक्रवासरः — शुक्रवार</li><li>शनिवासरः — शनिवार</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px; color:var(--maroon);">भारतीय माह (मासाः)</h3>
+          <ul style="margin:0; padding-left:18px; column-count:2; font-size:0.9rem;">
+            <li>चैत्रः</li><li>वैशाखः</li><li>ज्येष्ठः</li><li>आषाढः</li>
+            <li>श्रावणः</li><li>भाद्रपदः</li><li>आश्विनः</li><li>कार्तिकः</li>
+            <li>मार्गशीर्षः</li><li>पौषः</li><li>माघः</li><li>फाल्गुनः</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px; color:var(--maroon);">षड्-ऋतवः (6 ऋतुएँ)</h3>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li>वसन्तः — वसंत</li><li>ग्रीष्मः — ग्रीष्म</li><li>वर्षा — वर्षा</li>
+            <li>शरत् — शरत्</li><li>हेमन्तः — हेमंत</li><li>शिशिरः — शिशिर</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="vocab" class="no-print">
       <h2>संस्कृत–हिंदी शब्दकोश</h2>
-      <div class="grid-2" style="margin-bottom:10px;">
+      <div class="grid-2" style="margin-bottom:8px;">
         <div class="tabs" id="catTabs"></div>
-        <div>
-          <input id="vocabSearch" type="text" placeholder="संस्कृत या हिंदी में शब्द खोजें..." oninput="renderVocab()" />
-        </div>
+        <div><input id="vocabSearch" type="text" placeholder="संस्कृत या हिंदी में खोजें..." oninput="renderVocab()" /></div>
       </div>
       <div id="vocabGrid" class="grid-3"></div>
     </section>
@@ -522,193 +288,31 @@
       <div id="quizContainer"></div>
       <div class="actions">
         <button class="btn btn-primary" type="button" onclick="gradeQuiz()">परिणाम देखें</button>
-        <button class="btn btn-outline" type="button" onclick="resetQuiz()">रीसेट करें</button>
+        <button class="btn btn-outline" type="button" onclick="resetQuiz()">रीसेट</button>
       </div>
-      <div id="quizResult" class="card" style="margin-top:14px; display:none;"></div>
+      <div id="quizResult" class="card" style="margin-top:12px; display:none;"></div>
     </section>
 
     <section id="certificate">
       <h2>डिजिटल पूर्णता प्रमाण पत्र</h2>
-      <div class="grid-2 no-print" style="margin-bottom:16px;">
+      <div class="grid-2 no-print" style="margin-bottom:14px;">
         <div>
           <label for="learnerName"><strong>छात्र / शिक्षार्थी का नाम</strong></label>
           <input id="learnerName" type="text" placeholder="उदाहरण: अनन्या शर्मा" oninput="renderCert()" />
         </div>
         <div style="display:flex; align-items:flex-end;">
-          <button class="btn btn-primary" type="button" onclick="printCertificate()">प्रमाण पत्र प्रिंट / PDF सेव करें</button>
+          <button class="btn btn-primary" type="button" onclick="printCertificate()">प्रमाण पत्र प्रिंट / PDF</button>
         </div>
       </div>
       <div class="cert-box">
         <div class="badge">संस्कृत संवर्धन अकादमी</div>
-        <h3 style="margin:12px 0 4px; color:var(--maroon);">पूर्णता प्रमाण पत्र</h3>
-        <p class="muted">यह प्रमाणित किया जाता है कि</p>
+        <h3 style="margin:10px 0 4px; color:var(--maroon);">पूर्णता प्रमाण पत्र</h3>
+        <p class="muted" style="margin:4px 0;">यह प्रमाणित किया जाता है कि</p>
         <div id="certName" class="cert-name">प्रिय शिक्षार्थी</div>
         <p id="certStatus" class="muted"></p>
         <div class="sig-row">
           <div><strong>दिनांक:</strong> <span id="certDate"></span></div>
-          <div><strong>प्रमाणक / संचालक:</strong> सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="donate" class="no-print">
-    
-
-  <script>
-    const PHRASE_MAP = {
-      "good morning": "सुप्रभातम्।", "सुप्रभात": "सुप्रभातम्।",
-      "hello": "नमस्कारः।", "namaste": "नमस्कारः।", "नमस्ते": "नमस्कारः।",
-      "thank you": "धन्यवादः।", "धन्यवाद": "धन्यवादः।",
-      "i read a book": "अहं पुस्तकं पठामि।", "मैं पुस्तक पढ़ता हूँ": "अहं पुस्तकं पठामि।",
-      "what is your name": "तव नाम किम्?", "तुम्हारा नाम क्या है": "तव नाम किम्?"
-    };
-    const WORD_MAP = {
-      "water": "जलम्", "पानी": "जलम्", "book": "पुस्तकम्", "पुस्तक": "पुस्तकम्",
-      "computer": "सङ्गणकः", "कंप्यूटर": "सङ्गणकः", "phone": "दूरभाषयन्त्रम्", "mango": "आम्रम्", "आम": "आम्रम्",
-      "lotus": "कमलम्", "कमल": "कमलम्", "cow": "धेनुः", "गाय": "धेनुः", "teacher": "आचार्यः", "गुरु": "गुरुः",
-      "student": "छात्रः", "i": "अहम्", "मैं": "अहम्", "you": "त्वम्", "तुम": "त्वम्", "read": "पठति", "पढ़ना": "पठति"
-    };
-
-    function translateToSanskrit() {
-      const raw = (document.getElementById("srcText").value || "").trim();
-      if (!raw) {
-        document.getElementById("sktOutput").textContent = "नमस्कारः।";
-        document.getElementById("sktNotes").textContent = "कोई शब्द या वाक्य दर्ज करें।";
-        return;
-      }
-      const low = raw.toLowerCase();
-      if (PHRASE_MAP[low]) {
-        document.getElementById("sktOutput").textContent = PHRASE_MAP[low];
-        document.getElementById("sktNotes").textContent = "वाक्य-कोश से सटीक मिलान।";
-        return;
-      }
-      const tokens = low.replace(/[.,!?।]/g, "").split(/\s+/);
-      const translated = tokens.map(t => WORD_MAP[t] || t);
-      document.getElementById("sktOutput").textContent = translated.join(" ") + "।";
-      document.getElementById("sktNotes").textContent = "शब्द-दर-शब्द ऑफ़लाइन रूपांतरण (व्याकरणिक विभक्ति के लिए नीचे कारक/शब्द रूप देखें)।";
-    }
-
-    const GRAMMAR = {
-      shabdarup: [
-        {
-          id: "rama", label: "राम (अकारान्त पुं.)",
-          desc: "पुंल्लिङ्ग अकारान्त संज्ञा का पूर्ण रूप।",
-          rows: [
-            ["प्रथमा", "रामः", "रामौ", "रामाः"],
-            ["द्वितीया", "रामम्", "रामौ", "रामान्"],
-            ["तृतीया", "रामेण", "रामाभ्याम्", "रामैः"],
-            ["चतुर्थी", "रामाय", "रामाभ्याम्", "रामेभ्यः"],
-            ["पञ्चमी", "रामात्", "रामाभ्याम्", "रामेभ्यः"],
-            ["षष्ठी", "रामस्य", "रामयोः", "रामाणाम्"],
-            ["सप्तमी", "रामे", "रामयोः", "रामेषु"],
-            ["सम्बोधन", "हे राम!", "हे रामौ!", "हे रामाः!"]
-          ]
-        },
-        {
-          id: "lata", label: "लता (आकारान्त स्त्री.)",
-          desc: "स्त्रीलिङ्ग आकारान्त संज्ञा का पूर्ण रूप।",
-          rows: [
-            ["प्रथमा", "लता", "लते", "लताः"],
-            ["द्वितीया", "लताम्", "लते", "लताः"],
-            ["तृतीया", "लतया", "लताभ्याम्", "लताभिः"],
-            ["चतुर्थी", "लतायै", "लताभ्याम्", "लताभ्यः"],
-            ["पञ्चमी", "लतायाः", "लताभ्याम्", "लताभ्यः"],
-            ["षष्ठी", 
-      <p class="muted">हिंदी, अंग्रेज़ी या अन्य भाषा के शब्द/वाक्य लिखें—यह ऑफ़लाइन इंजन वाक्य-कोश और शब्द-कोश के आधार पर संस्कृत रूपांतरण दिखाता है।</p>
-      <div class="grid-2">
-        <div>
-          <label for="srcLang"><strong>स्रोत भाषा</strong></label>
-          <select id="srcLang" onchange="translateToSanskrit()">
-            <option value="auto">स्वचालित (हिंदी / अंग्रेज़ी)</option>
-            <option value="hi">हिंदी (Hindi)</option>
-            <option value="en">अंग्रेज़ी (English)</option>
-            <option value="other">अन्य / सामान्य (Other)</option>
-          </select>
-          <label for="srcText"><strong>अनुवाद के लिए वाक्य या शब्द</strong></label>
-          <textarea id="srcText" rows="4" placeholder="उदाहरण: सुप्रभात, मैं पुस्तक पढ़ता हूँ, पानी, कंप्यूटर, आम..." oninput="translateToSanskrit()"></textarea>
-          <div class="actions">
-            <button class="btn btn-primary" type="button" onclick="translateToSanskrit()">संस्कृत में अनुवाद करें</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="copyElementText('sktOutput')">संस्कृत कॉपी करें</button>
-          </div>
-        </div>
-        <div class="out-box">
-          <strong>संस्कृत रूपांतरण:</strong>
-          <div id="sktOutput" style="font-size:1.2rem; font-weight:700; color:var(--maroon-dark); margin:8px 0;">नमस्कारः।</div>
-          <div id="sktNotes" class="muted"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="grammar-hub" class="no-print">
-      <h2>व्याकरण हब — शब्द रूप, षड् लिङ्ग, कारक व सन्धि (Section-Wise)</h2>
-      <p class="muted">मुख्य विभाग चुनें और उसके भीतर किसी भी विषय पर क्लिक करके पूर्ण सेक्शन-वाइज़ विवरण देखें।</p>
-      <div class="tabs" id="grammarMainTabs">
-        <button type="button" class="tab-btn active" onclick="switchGrammarTab('shabdarup', this)">शब्द रूप</button>
-        <button type="button" class="tab-btn" onclick="switchGrammarTab('linga', this)">षड् लिङ्ग / लिंग व्यवस्था</button>
-        <button type="button" class="tab-btn" onclick="switchGrammarTab('karaka', this)">कारक व विभक्ति</button>
-        <button type="button" class="tab-btn" onclick="switchGrammarTab('sandhi', this)">सन्धि (संयोग व विच्छेद)</button>
-      </div>
-      <div class="tabs" id="grammarSubTabs"></div>
-      <div id="grammarPanel" class="out-box"></div>
-    </section>
-
-    <section id="syllabus">
-      <h2>7-दिवसीय इंटरैक्टिव पाठ्यक्रम</h2>
-      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
-      <div id="progressText" class="muted">पूर्णता: 0 / 7 दिन (0%)</div>
-      <div class="tabs no-print" id="dayTabs"></div>
-      <div id="dayCard" class="card"></div>
-      <div class="actions no-print">
-        <button id="toggleDayBtn" class="btn btn-primary" type="button" onclick="toggleCurrentDay()">इस दिन को पूर्ण चिह्नित करें</button>
-      </div>
-    </section>
-
-    <section id="numbers" class="no-print">
-      <h2>संख्यावाची शब्द (1–100), दिन, माह व ऋतुएँ</h2>
-      <div id="numGrid" class="grid-4"></div>
-    </section>
-
-    <section id="vocab" class="no-print">
-      <h2>संस्कृत–हिंदी शब्दकोश</h2>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="tabs" id="catTabs"></div>
-        <div>
-          <input id="vocabSearch" type="text" placeholder="संस्कृत या हिंदी में शब्द खोजें..." oninput="renderVocab()" />
-        </div>
-      </div>
-      <div id="vocabGrid" class="grid-3"></div>
-    </section>
-
-    <section id="quiz" class="no-print">
-      <h2>सेल्फ़-टेस्ट क्विज़</h2>
-      <div id="quizContainer"></div>
-      <div class="actions">
-        <button class="btn btn-primary" type="button" onclick="gradeQuiz()">परिणाम देखें</button>
-        <button class="btn btn-outline" type="button" onclick="resetQuiz()">रीसेट करें</button>
-      </div>
-      <div id="quizResult" class="card" style="margin-top:14px; display:none;"></div>
-    </section>
-
-    <section id="certificate">
-      <h2>डिजिटल पूर्णता प्रमाण पत्र</h2>
-      <div class="grid-2 no-print" style="margin-bottom:16px;">
-        <div>
-          <label for="learnerName"><strong>छात्र / शिक्षार्थी का नाम</strong></label>
-          <input id="learnerName" type="text" placeholder="उदाहरण: अनन्या शर्मा" oninput="renderCert()" />
-        </div>
-        <div style="display:flex; align-items:flex-end;">
-          <button class="btn btn-primary" type="button" onclick="printCertificate()">प्रमाण पत्र प्रिंट / PDF सेव करें</button>
-        </div>
-      </div>
-      <div class="cert-box">
-        <div class="badge">संस्कृत संवर्धन अकादमी</div>
-        <h3 style="margin:12px 0 4px; color:var(--maroon);">पूर्णता प्रमाण पत्र</h3>
-        <p class="muted">यह प्रमाणित किया जाता है कि</p>
-        <div id="certName" class="cert-name">प्रिय शिक्षार्थी</div>
-        <p id="certStatus" class="muted"></p>
-        <div class="sig-row">
-          <div><strong>दिनांक:</strong> <span id="certDate"></span></div>
-          <div><strong>प्रमाणक / संचालक:</strong> सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</div>
+          <div><strong>प्रमाणक:</strong> सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</div>
         </div>
       </div>
     </section>
@@ -739,3 +343,25 @@
           </div>
           <div class="copy-box">
             <div>
+              <strong>खाताधारक:</strong> सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow<br />
+              <small class="muted">Account No: <span id="accNo">38629920592</span></small>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" onclick="copyElementText('accNo')">A/C कॉपी</button>
+          </div>
+        </div>
+      </div>
+      <div id="receiptBox" class="receipt">
+        <div id="receiptContent"></div>
+        <div class="actions no-print">
+          <button class="btn btn-outline btn-sm" type="button" onclick="printReceipt()">पावती प्रिंट करें</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>सरल संस्कृत डिजिटल पोर्टल</strong><br />
+    संस्थापक व संचालक: <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong>
+  </footer>
+
+  <nav cla
