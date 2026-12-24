@@ -120,9 +120,15 @@
       </div>
       <nav class="links">
         <a href="#syllabus">पाठ्यक्रम</a>
-        <a href="#certificate">प्रमाण पत्र</a>
-        <a href="#donate">संस्कृत संवर्धन दान</a>
         <a href="#install">ऐप इंस्टॉल</a>
+        <a href="#translator">अनुवादक</a>
+        <a href="#grammar-hub">शब्द रूप व व्याकरण</a>
+        <a href="#syllabus">7-दिवसीय कोर्स</a>
+        <a href="#numbers">संख्या (1–100)</a>
+        <a href="#vocab">शब्दकोश</a>
+        <a href="#quiz">क्विज़</a>
+        <a href="#certificate">प्रमाण पत्र</a>
+        <a href="#donate">संवर्धन दान</a>
       </nav>
     </div>
   </header>
@@ -134,112 +140,9 @@
         <h1>अब संस्कृत सीखें केवल एक सप्ताह में — कंप्यूटर और स्मार्टफोन से</h1>
         <p class="muted">
           यह पोर्टल <strong>सत्यम् मिश्रा (GOLD MEDALIST)</strong> के मार्गदर्शन में तैयार किया गया है। यहाँ आपको प्रतिदिन के व्यवस्थित पाठ, व्यावहारिक उदाहरण, प्रगति ट्रैकर, डिजिटल प्रमाण पत्र और संस्कृत संवर्धन सहयोग का माध्यम एक ही जगह मिलता है।
-        </p>
-        <div class="actions no-print">
-          <a class="btn btn-primary" href="#syllabus">पाठ्यक्रम शुरू करें</a>
-          <a class="btn btn-outline" href="#donate">संस्कृत संवर्धन में सहयोग दें</a>
-          <button class="btn btn-outline" type="button" onclick="completeAllDays()">सभी 7 दिन पूर्ण करें</button>
-        </div>
-      </div>
-      <div class="hero-media">
-        <img src="watermarked_img_17623657396769868155.png" alt="डिजिटल कंप्यूटर और स्मार्टफोन से 7 दिन में संस्कृत सीखने का पोस्टर" />
-      </div>
-    </section>
-
-    <section id="syllabus">
-      <h2>7-दिवसीय विस्तृत पाठ्यक्रम</h2>
-      <p class="muted">अपनी प्रगति ट्रैक करें। पूर्ण होने पर प्रमाण पत्र स्वचालित रूप से अपडेट हो जाएगा।</p>
-      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
-      <div id="progressText" class="muted">पूर्णता: 0 / 7 दिन (0%)</div>
-      <div id="dayTabs" class="day-tabs no-print"></div>
-      <div id="dayCard" class="day-card"></div>
-      <div class="actions no-print">
-        <button id="toggleDayBtn" class="btn btn-primary" type="button" onclick="toggleCurrentDay()">इस दिन को पूर्ण चिह्नित करें</button>
-      </div>
-    </section>
-
-    <section id="certificate">
-      <h2>डिजिटल पूर्णता प्रमाण पत्र</h2>
-      <p class="muted no-print">अपना नाम लिखें और पूरा कोर्स पूर्ण होने (या प्रीव्यू के लिए) प्रमाण पत्र प्रिंट/PDF करें।</p>
-      <div class="grid-2 no-print" style="margin-bottom:16px;">
-        <div>
-          <label for="learnerName"><strong>छात्र / शिक्षार्थी का नाम</strong></label>
-          <input id="learnerName" type="text" placeholder="उदाहरण: अनन्या शर्मा" oninput="renderCert()" />
-        </div>
-        <div style="display:flex; align-items:flex-end;">
-          <button class="btn btn-primary" type="button" onclick="window.print()">प्रमाण पत्र प्रिंट / PDF सेव करें</button>
-        </div>
-      </div>
-      <div class="cert-box">
-        <div class="badge">संस्कृत संवर्धन अकादमी</div>
-        <h3 style="margin:12px 0 4px; color:var(--maroon);">पूर्णता प्रमाण पत्र</h3>
-        <p class="muted">यह प्रमाणित किया जाता है कि</p>
-        <div id="certName" class="cert-name">प्रिय शिक्षार्थी</div>
-        <p id="certStatus" class="muted">ने “सरल संस्कृत — 7-दिवसीय डिजिटल कोर्स” के अंतर्गत आधारभूत पठन, व्याकरण और संवाद का अभ्यास किया।</p>
-        <div class="sig-row">
-          <div>
-            <strong>दिनांक:</strong> <span id="certDate"></span>
-          </div>
-          <div>
-            <strong>प्रमाणक / संचालक:</strong> सत्यम् मिश्रा — GOLD MEDALIST
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="donate" class="no-print">
-      <h2>संस्कृत संवर्धन सहयोग / दान</h2>
-      <p class="muted">निःशुल्क डिजिटल पाठ, ऑडियो-विज़ुअल सामग्री और ग्रामीण विद्यार्थियों तक संस्कृत पहुँचाने के लिए अपनी इच्छानुसार सहयोग दें।</p>
-
-      <div class="amt-btns" id="amtBtns">
-        <button class="amt-btn" type="button" onclick="pickAmount(101, this)">₹101</button>
-        <button class="amt-btn" type="button" onclick="pickAmount(251, this)">₹251</button>
-        <button class="amt-btn active" type="button" onclick="pickAmount(501, this)">₹501</button>
-        <button class="amt-btn" type="button" onclick="pickAmount(1100, this)">₹1,100</button>
-        <button class="amt-btn" type="button" onclick="pickAmount(2100, this)">₹2,100</button>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label for="customAmt"><strong>राशि (₹)</strong></label>
-          <input id="customAmt" type="number" min="1" value="501" />
-          <label for="donorName"><strong>आपका नाम (पावती के लिए)</strong></label>
-          <input id="donorName" type="text" placeholder="आपका शुभ नाम" />
-          <div class="actions">
-            <button class="btn btn-primary" type="button" onclick="confirmDonation()">सहयोग की पुष्टि व पावती बनाएं</button>
-          </div>
-        </div>
-        <div>
-          <div class="copy-box">
-            <div>
-              <strong>UPI ID (डेमो):</strong> <span id="upiId">satyammishra@upi</span>
-            </div>
-            <button class="btn btn-outline" type="button" onclick="copyText('upiId')">कॉपी</button>
-          </div>
-          <div class="copy-box">
-            <div>
-              <strong>खाताधारक:</strong> <span id="accHolder">सत्यम् मिश्रा — GOLD MEDALIST</span><br />
-              <small class="muted">A/C: XXXXXXXX1234 • IFSC: SBIN000XXXX (लाइव से पहले बदलें)</small>
-            </div>
-            <button class="btn btn-outline" type="button" onclick="copyText('accHolder')">कॉपी</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="receiptBox" class="receipt"></div>
-    </section>
-
-    <section id="install" class="no-print">
-      <h2>ऐप इंस्टॉल (Android / iPhone / Desktop)</h2>
-      <p class="muted">
-        इस फ़ाइल को <strong>Netlify Drop</strong> या किसी HTTPS होस्टिंग पर अपलोड करने के बाद ब्राउज़र मेनू से <strong>“Add to Home Screen / Install App”</strong> चुनें।
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <strong>सरल संस्कृत डिजिटल पोर्टल</strong> • संस्थापक व संचालक: <strong>सत्यम् मिश्रा (GOLD MEDALIST)</strong>
-  </footer>
+        
+          
+          
 
   <script>
     const DAYS = [
@@ -522,36 +425,8 @@
     footer { margin-top: 38px; background: var(--maroon-dark); color: #fff5e0; padding: 26px 18px; text-align: center; }
     @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } }
     body.print-receipt-mode .container > section:not(#donate),
-    body.print-receipt-mode #donate > :not(#receiptBox),
-    body.print-receipt-mode header,
-    body.print-receipt-mode footer { display: none !important; }
-    @media print {
-      header, nav, .no-print, footer { display: none !important; }
-      body { background: #fff; }
-      section { border: none; box-shadow: none; padding: 0; }
-      body:not(.print-receipt-mode) #donate { display: none !important; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav">
-      <div class="brand">
-        <img src="watermarked_img_6572517920418459965.png" alt="सरल संस्कृत ऐप आइकन" />
-        <div>
-          <strong>सरल संस्कृत (अनुवादक व व्याकरण पोर्टल)</strong>
-          <small>संस्थापक: सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</small>
-        </div>
-      </div>
-      <nav class="links">
-        <a href="#translator">अनुवादक</a>
-        <a href="#grammar-hub">शब्द रूप व व्याकरण</a>
-        <a href="#syllabus">7-दिवसीय कोर्स</a>
-        <a href="#numbers">संख्या (1–100)</a>
-        <a href="#vocab">शब्दकोश</a>
-        <a href="#quiz">क्विज़</a>
-        <a href="#certificate">प्रमाण पत्र</a>
-        <a href="#donate">संवर्धन दान</a>
+    body.print-receipt-mode #donate 
+      <
       </nav>
     </div>
   </header>
@@ -559,7 +434,7 @@
   <main class="container">
     <section class="hero">
       <div>
-        <span class="badge">AI-सहायित पोर्टल • अनुवादक + व्याकरण + 7-दिवसीय कोर्स</span>
+        <span class= • अनुवादक + व्याकरण + 7-दिवसीय कोर्स</span>
         <h1>अब किसी भी भाषा से संस्कृत अनुवाद, शब्द रूप, षड् लिङ्ग, कारक और सन्धि — एक ही पोर्टल में</h1>
         <p class="muted">
           <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong> के मार्गदर्शन में निर्मित इस पोर्टल में सेक्शन-वाइज़ व्याकरण तालिकाएँ, ऑफ़लाइन संस्कृत अनुवादक, विस्तृत शब्दकोश, सेल्फ़-टेस्ट, प्रमाण पत्र और संस्कृत संवर्धन सहयोग उपलब्ध है।
@@ -577,6 +452,168 @@
 
     <section id="translator" class="no-print">
       <h2>भाषा-से-संस्कृत अनुवादक (Multi-Language to Sanskrit)</h2>
+      <p class="muted">हिंदी, अंग्रेज़ी या अन्य भाषा के शब्द/वाक्य लिखें—यह ऑफ़लाइन इंजन वाक्य-कोश और शब्द-कोश के आधार पर संस्कृत रूपांतरण दिखाता है।</p>
+      <div class="grid-2">
+        <div>
+          <label for="srcLang"><strong>स्रोत भाषा</strong></label>
+          <select id="srcLang" onchange="translateToSanskrit()">
+            <option value="auto">स्वचालित (हिंदी / अंग्रेज़ी)</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="en">अंग्रेज़ी (English)</option>
+            <option value="other">अन्य / सामान्य (Other)</option>
+          </select>
+          <label for="srcText"><strong>अनुवाद के लिए वाक्य या शब्द</strong></label>
+          <textarea id="srcText" rows="4" placeholder="उदाहरण: सुप्रभात, मैं पुस्तक पढ़ता हूँ, पानी, कंप्यूटर, आम..." oninput="translateToSanskrit()"></textarea>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" onclick="translateToSanskrit()">संस्कृत में अनुवाद करें</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="copyElementText('sktOutput')">संस्कृत कॉपी करें</button>
+          </div>
+        </div>
+        <div class="out-box">
+          <strong>संस्कृत रूपांतरण:</strong>
+          <div id="sktOutput" style="font-size:1.2rem; font-weight:700; color:var(--maroon-dark); margin:8px 0;">नमस्कारः।</div>
+          <div id="sktNotes" class="muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="grammar-hub" class="no-print">
+      <h2>व्याकरण हब — शब्द रूप, षड् लिङ्ग, कारक व सन्धि (Section-Wise)</h2>
+      <p class="muted">मुख्य विभाग चुनें और उसके भीतर किसी भी विषय पर क्लिक करके पूर्ण सेक्शन-वाइज़ विवरण देखें।</p>
+      <div class="tabs" id="grammarMainTabs">
+        <button type="button" class="tab-btn active" onclick="switchGrammarTab('shabdarup', this)">शब्द रूप</button>
+        <button type="button" class="tab-btn" onclick="switchGrammarTab('linga', this)">षड् लिङ्ग / लिंग व्यवस्था</button>
+        <button type="button" class="tab-btn" onclick="switchGrammarTab('karaka', this)">कारक व विभक्ति</button>
+        <button type="button" class="tab-btn" onclick="switchGrammarTab('sandhi', this)">सन्धि (संयोग व विच्छेद)</button>
+      </div>
+      <div class="tabs" id="grammarSubTabs"></div>
+      <div id="grammarPanel" class="out-box"></div>
+    </section>
+
+    <section id="syllabus">
+      <h2>7-दिवसीय इंटरैक्टिव पाठ्यक्रम</h2>
+      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      <div id="progressText" class="muted">पूर्णता: 0 / 7 दिन (0%)</div>
+      <div class="tabs no-print" id="dayTabs"></div>
+      <div id="dayCard" class="card"></div>
+      <div class="actions no-print">
+        <button id="toggleDayBtn" class="btn btn-primary" type="button" onclick="toggleCurrentDay()">इस दिन को पूर्ण चिह्नित करें</button>
+      </div>
+    </section>
+
+    <section id="numbers" class="no-print">
+      <h2>संख्यावाची शब्द (1–100), दिन, माह व ऋतुएँ</h2>
+      <div id="numGrid" class="grid-4"></div>
+    </section>
+
+    <section id="vocab" class="no-print">
+      <h2>संस्कृत–हिंदी शब्दकोश</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="tabs" id="catTabs"></div>
+        <div>
+          <input id="vocabSearch" type="text" placeholder="संस्कृत या हिंदी में शब्द खोजें..." oninput="renderVocab()" />
+        </div>
+      </div>
+      <div id="vocabGrid" class="grid-3"></div>
+    </section>
+
+    <section id="quiz" class="no-print">
+      <h2>सेल्फ़-टेस्ट क्विज़</h2>
+      <div id="quizContainer"></div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="gradeQuiz()">परिणाम देखें</button>
+        <button class="btn btn-outline" type="button" onclick="resetQuiz()">रीसेट करें</button>
+      </div>
+      <div id="quizResult" class="card" style="margin-top:14px; display:none;"></div>
+    </section>
+
+    <section id="certificate">
+      <h2>डिजिटल पूर्णता प्रमाण पत्र</h2>
+      <div class="grid-2 no-print" style="margin-bottom:16px;">
+        <div>
+          <label for="learnerName"><strong>छात्र / शिक्षार्थी का नाम</strong></label>
+          <input id="learnerName" type="text" placeholder="उदाहरण: अनन्या शर्मा" oninput="renderCert()" />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn btn-primary" type="button" onclick="printCertificate()">प्रमाण पत्र प्रिंट / PDF सेव करें</button>
+        </div>
+      </div>
+      <div class="cert-box">
+        <div class="badge">संस्कृत संवर्धन अकादमी</div>
+        <h3 style="margin:12px 0 4px; color:var(--maroon);">पूर्णता प्रमाण पत्र</h3>
+        <p class="muted">यह प्रमाणित किया जाता है कि</p>
+        <div id="certName" class="cert-name">प्रिय शिक्षार्थी</div>
+        <p id="certStatus" class="muted"></p>
+        <div class="sig-row">
+          <div><strong>दिनांक:</strong> <span id="certDate"></span></div>
+          <div><strong>प्रमाणक / संचालक:</strong> सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="no-print">
+    
+
+  <script>
+    const PHRASE_MAP = {
+      "good morning": "सुप्रभातम्।", "सुप्रभात": "सुप्रभातम्।",
+      "hello": "नमस्कारः।", "namaste": "नमस्कारः।", "नमस्ते": "नमस्कारः।",
+      "thank you": "धन्यवादः।", "धन्यवाद": "धन्यवादः।",
+      "i read a book": "अहं पुस्तकं पठामि।", "मैं पुस्तक पढ़ता हूँ": "अहं पुस्तकं पठामि।",
+      "what is your name": "तव नाम किम्?", "तुम्हारा नाम क्या है": "तव नाम किम्?"
+    };
+    const WORD_MAP = {
+      "water": "जलम्", "पानी": "जलम्", "book": "पुस्तकम्", "पुस्तक": "पुस्तकम्",
+      "computer": "सङ्गणकः", "कंप्यूटर": "सङ्गणकः", "phone": "दूरभाषयन्त्रम्", "mango": "आम्रम्", "आम": "आम्रम्",
+      "lotus": "कमलम्", "कमल": "कमलम्", "cow": "धेनुः", "गाय": "धेनुः", "teacher": "आचार्यः", "गुरु": "गुरुः",
+      "student": "छात्रः", "i": "अहम्", "मैं": "अहम्", "you": "त्वम्", "तुम": "त्वम्", "read": "पठति", "पढ़ना": "पठति"
+    };
+
+    function translateToSanskrit() {
+      const raw = (document.getElementById("srcText").value || "").trim();
+      if (!raw) {
+        document.getElementById("sktOutput").textContent = "नमस्कारः।";
+        document.getElementById("sktNotes").textContent = "कोई शब्द या वाक्य दर्ज करें।";
+        return;
+      }
+      const low = raw.toLowerCase();
+      if (PHRASE_MAP[low]) {
+        document.getElementById("sktOutput").textContent = PHRASE_MAP[low];
+        document.getElementById("sktNotes").textContent = "वाक्य-कोश से सटीक मिलान।";
+        return;
+      }
+      const tokens = low.replace(/[.,!?।]/g, "").split(/\s+/);
+      const translated = tokens.map(t => WORD_MAP[t] || t);
+      document.getElementById("sktOutput").textContent = translated.join(" ") + "।";
+      document.getElementById("sktNotes").textContent = "शब्द-दर-शब्द ऑफ़लाइन रूपांतरण (व्याकरणिक विभक्ति के लिए नीचे कारक/शब्द रूप देखें)।";
+    }
+
+    const GRAMMAR = {
+      shabdarup: [
+        {
+          id: "rama", label: "राम (अकारान्त पुं.)",
+          desc: "पुंल्लिङ्ग अकारान्त संज्ञा का पूर्ण रूप।",
+          rows: [
+            ["प्रथमा", "रामः", "रामौ", "रामाः"],
+            ["द्वितीया", "रामम्", "रामौ", "रामान्"],
+            ["तृतीया", "रामेण", "रामाभ्याम्", "रामैः"],
+            ["चतुर्थी", "रामाय", "रामाभ्याम्", "रामेभ्यः"],
+            ["पञ्चमी", "रामात्", "रामाभ्याम्", "रामेभ्यः"],
+            ["षष्ठी", "रामस्य", "रामयोः", "रामाणाम्"],
+            ["सप्तमी", "रामे", "रामयोः", "रामेषु"],
+            ["सम्बोधन", "हे राम!", "हे रामौ!", "हे रामाः!"]
+          ]
+        },
+        {
+          id: "lata", label: "लता (आकारान्त स्त्री.)",
+          desc: "स्त्रीलिङ्ग आकारान्त संज्ञा का पूर्ण रूप।",
+          rows: [
+            ["प्रथमा", "लता", "लते", "लताः"],
+            ["द्वितीया", "लताम्", "लते", "लताः"],
+            ["तृतीया", "लतया", "लताभ्याम्", "लताभिः"],
+            ["चतुर्थी", "लतायै", "लताभ्याम्", "लताभ्यः"],
+            ["पञ्चमी", "लतायाः", "लताभ्याम्", "लताभ्यः"],
+            ["षष्ठी", 
       <p class="muted">हिंदी, अंग्रेज़ी या अन्य भाषा के शब्द/वाक्य लिखें—यह ऑफ़लाइन इंजन वाक्य-कोश और शब्द-कोश के आधार पर संस्कृत रूपांतरण दिखाता है।</p>
       <div class="grid-2">
         <div>
@@ -702,83 +739,3 @@
           </div>
           <div class="copy-box">
             <div>
-              <strong>खाताधारक:</strong> <span id="accHolder">सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</span><br />
-              <small class="muted">Account No: <span id="accNo">38629920592</span></small>
-            </div>
-            <button class="btn btn-outline btn-sm" type="button" onclick="copyElementText('accNo')">A/C कॉपी</button>
-          </div>
-        </div>
-      </div>
-      <div id="receiptBox" class="receipt">
-        <div id="receiptContent"></div>
-        <div class="actions no-print">
-          <button class="btn btn-outline btn-sm" type="button" onclick="printReceipt()">पावती प्रिंट करें</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <strong>सरल संस्कृत डिजिटल पोर्टल</strong> • संस्थापक व संचालक: <strong>सत्यम् मिश्रा — GOLD MEDALIST, University of Lucknow</strong>
-  </footer>
-
-  <script>
-    const PHRASE_MAP = {
-      "good morning": "सुप्रभातम्।", "सुप्रभात": "सुप्रभातम्।",
-      "hello": "नमस्कारः।", "namaste": "नमस्कारः।", "नमस्ते": "नमस्कारः।",
-      "thank you": "धन्यवादः।", "धन्यवाद": "धन्यवादः।",
-      "i read a book": "अहं पुस्तकं पठामि।", "मैं पुस्तक पढ़ता हूँ": "अहं पुस्तकं पठामि।",
-      "what is your name": "तव नाम किम्?", "तुम्हारा नाम क्या है": "तव नाम किम्?"
-    };
-    const WORD_MAP = {
-      "water": "जलम्", "पानी": "जलम्", "book": "पुस्तकम्", "पुस्तक": "पुस्तकम्",
-      "computer": "सङ्गणकः", "कंप्यूटर": "सङ्गणकः", "phone": "दूरभाषयन्त्रम्", "mango": "आम्रम्", "आम": "आम्रम्",
-      "lotus": "कमलम्", "कमल": "कमलम्", "cow": "धेनुः", "गाय": "धेनुः", "teacher": "आचार्यः", "गुरु": "गुरुः",
-      "student": "छात्रः", "i": "अहम्", "मैं": "अहम्", "you": "त्वम्", "तुम": "त्वम्", "read": "पठति", "पढ़ना": "पठति"
-    };
-
-    function translateToSanskrit() {
-      const raw = (document.getElementById("srcText").value || "").trim();
-      if (!raw) {
-        document.getElementById("sktOutput").textContent = "नमस्कारः।";
-        document.getElementById("sktNotes").textContent = "कोई शब्द या वाक्य दर्ज करें।";
-        return;
-      }
-      const low = raw.toLowerCase();
-      if (PHRASE_MAP[low]) {
-        document.getElementById("sktOutput").textContent = PHRASE_MAP[low];
-        document.getElementById("sktNotes").textContent = "वाक्य-कोश से सटीक मिलान।";
-        return;
-      }
-      const tokens = low.replace(/[.,!?।]/g, "").split(/\s+/);
-      const translated = tokens.map(t => WORD_MAP[t] || t);
-      document.getElementById("sktOutput").textContent = translated.join(" ") + "।";
-      document.getElementById("sktNotes").textContent = "शब्द-दर-शब्द ऑफ़लाइन रूपांतरण (व्याकरणिक विभक्ति के लिए नीचे कारक/शब्द रूप देखें)।";
-    }
-
-    const GRAMMAR = {
-      shabdarup: [
-        {
-          id: "rama", label: "राम (अकारान्त पुं.)",
-          desc: "पुंल्लिङ्ग अकारान्त संज्ञा का पूर्ण रूप।",
-          rows: [
-            ["प्रथमा", "रामः", "रामौ", "रामाः"],
-            ["द्वितीया", "रामम्", "रामौ", "रामान्"],
-            ["तृतीया", "रामेण", "रामाभ्याम्", "रामैः"],
-            ["चतुर्थी", "रामाय", "रामाभ्याम्", "रामेभ्यः"],
-            ["पञ्चमी", "रामात्", "रामाभ्याम्", "रामेभ्यः"],
-            ["षष्ठी", "रामस्य", "रामयोः", "रामाणाम्"],
-            ["सप्तमी", "रामे", "रामयोः", "रामेषु"],
-            ["सम्बोधन", "हे राम!", "हे रामौ!", "हे रामाः!"]
-          ]
-        },
-        {
-          id: "lata", label: "लता (आकारान्त स्त्री.)",
-          desc: "स्त्रीलिङ्ग आकारान्त संज्ञा का पूर्ण रूप।",
-          rows: [
-            ["प्रथमा", "लता", "लते", "लताः"],
-            ["द्वितीया", "लताम्", "लते", "लताः"],
-            ["तृतीया", "लतया", "लताभ्याम्", "लताभिः"],
-            ["चतुर्थी", "लतायै", "लताभ्याम्", "लताभ्यः"],
-            ["पञ्चमी", "लतायाः", "लताभ्याम्", "लताभ्यः"],
-            ["षष्ठी", 
