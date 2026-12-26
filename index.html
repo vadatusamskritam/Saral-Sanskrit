@@ -284,22 +284,25 @@
     </section>
 
     <section id="quiz" class="no-print"> 
-      script>
-    const PHRASE_MAP = {
+    </script>
+    </script> const PHRASE_MAP = {
       "good morning": "सुप्रभातम्।", "सुप्रभात": "सुप्रभातम्।",
       "hello": "नमस्कारः।", "namaste": "नमस्कारः।", "नमस्ते": "नमस्कारः।",
       "thank you": "धन्यवादः।", "धन्यवाद": "धन्यवादः।",
       "i read a book": "अहं पुस्तकं पठामि।", "मैं पुस्तक पढ़ता हूँ": "अहं पुस्तकं पठामि।",
       "what is your name": "तव नाम किम्?", "तुम्हारा नाम क्या है": "तव नाम किम्?"
-    };
-    const WORD_MAP = {
-      "water": "जलम्", "पानी": "जलम्", "book": "पुस्तकम्", "पुस्तक": "पुस्तकम्",
+    }; </script>
+    <script>
+  const PHRASE_MAP = {
+    //
+    "water": "जलम्", "पानी": "जलम्", "book": "पुस्तकम्", "पुस्तक": "पुस्तकम्",
       "computer": "सङ्गणकः", "कंप्यूटर": "सङ्गणकः", "phone": "दूरभाषयन्त्रम्", "mango": "आम्रम्", "आम": "आम्रम्",
       "lotus": "कमलम्", "कमल": "कमलम्", "cow": "धेनुः", "गाय": "धेनुः", "teacher": "आचार्यः", "गुरु": "गुरुः",
       "student": "छात्रः", "i": "अहम्", "मैं": "अहम्", "you": "त्वम्", "तुम": "त्वम्", "read": "पठति", "पढ़ना": "पठति"
-    };
+    };</script>
 
-    function translateToSanskrit() {
+   <script>
+  const PHRASE_MAP = { function translateToSanskrit() { 
       const raw = (document.getElementById("srcText").value || "").trim();
       if (!raw) {
         document.getElementById("sktOutput").textContent = "नमस्कारः।";
