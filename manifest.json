@@ -1,0 +1,24 @@
+{
+  "name": "Saral Sanskrit",
+  "short_name": "Saral Sanskrit",
+  "description": "Sanskrit Seekhna Ab Hua Aur Bhi Saral",
+  "start_url": "/Saral-Sanskrit/",
+  "display": "standalone",
+  "background_color": "#FF6B00",
+  "theme_color": "#FF6B00",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
